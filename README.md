@@ -13,6 +13,7 @@ collecting evidence.*
 | **Service providers** (sign-in) | <https://kelela-i213.onrender.com/provider/login> |
 | **Administrators** (sign-in) | <https://kelela-i213.onrender.com/platform/login> |
 | **API documentation** | <https://kelela-i213.onrender.com/api/docs> |
+| **USSD simulator** (for basic phones) | <https://kelela-i213.onrender.com/ussd> |
 
 The survivor website needs no account. The provider and admin pages need an account and a one-time code. The footer of
 the website has buttons to these pages. The first visit after a quiet period can take about a minute while the server
@@ -26,6 +27,7 @@ wakes. This is a prototype with sample information.
 - [KELELA Access: for survivors](#kelela-access-for-survivors)
 - [Accessibility for blind and low-vision users](#accessibility-for-blind-and-low-vision-users)
 - [Lumi: the mobile app](#lumi-the-mobile-app)
+- [USSD: access without internet](#ussd-access-without-internet)
 - [KELELA Providers: for service organisations](#kelela-providers-for-service-organisations)
 - [KELELA Admin: for administrators](#kelela-admin-for-administrators)
 - [Signing in: the 6-digit code](#signing-in-the-6-digit-code)
@@ -70,6 +72,7 @@ No account is needed.
 | **Get the App** | Android download with version, size, screenshots and install warnings. |
 | **About us** | What KELELA is, its parts, how a request works and what it will not do. |
 | **Accessibility** | Keyboard and screen reader commands for blind and low-vision users, linked from the footer. |
+| **USSD simulator** (`/ussd`) | A **simulation** of a text menu for basic phones: urgent help, services, rights, safety plan and talking to a person. No message or call is made; a real service would need a telecom operator and a short code. Starts with a language choice: English or Amharic (draft translation). |
 
 **Leave this page quickly** (one button, or Esc twice) clears what the tab keeps and goes to an ordinary website.
 
@@ -164,6 +167,19 @@ and has her message ready.
 ### Help near her
 
 Nearby police and health facilities, sorted on the phone. Her location is asked only when she taps, and is not sent.
+
+## USSD: access without internet
+
+Many people have a basic phone or no mobile data. A USSD menu would let them reach KELELA by dialling a short code,
+with no internet, app or smartphone, using only the mobile network.
+
+**Today it is a simulation** at `/ussd`. **We plan to implement it once we have a telecom provider** and an approved
+short code. No message or call is made now.
+
+The menu starts with a language choice (English or Amharic, a draft translation), then offers urgent help, services and
+their details, rights, a safety plan and talking to a person. On a real phone, telecom operators keep logs of USSD use.
+
+<img src="docs/screens/ussd.png" width="700" alt="USSD simulator showing a basic phone with the language choice menu">
 
 ## KELELA Providers: for service organisations
 
@@ -386,7 +402,7 @@ A fresh install has fictional demo data and no approved documents. Load and appr
 `rag-approve` (`python -m app.cli --help`). Demo sign-ins are written to `backend/seed_credentials.local.txt`.
 Hosting guides: [Render and Vercel](docs/DEPLOY_VERCEL_RENDER.md), [own server](docs/DEPLOYMENT.md).
 
-**Tests (2026-12-05):** backend 927 passed (`pytest`), website 220 passed (`npm test`), app 32 passed (`npm test`).
+**Tests (2026-12-05):** backend 927 passed (`pytest`), website 224 passed (`npm test`), app 32 passed (`npm test`).
 
 ## About this prototype
 

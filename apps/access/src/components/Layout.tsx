@@ -74,6 +74,7 @@ export default function Layout() {
             <p className="mt-3 text-sm text-teal-200">{t.quickExitHint}.</p>
             <Link to="/accessibility" className="inline-flex min-h-11 items-center text-sm text-white underline">{A11Y[lang].help}</Link>
             <nav aria-label="KELELA workspaces" lang="en" dir="ltr" className="mt-2 flex flex-wrap gap-2">
+              <Link to="/ussd" className={workspaceButton}>USSD simulator</Link>
               <Link to="/provider/login" className={workspaceButton}>KELELA Providers</Link>
               <Link to="/platform/login" className={workspaceButton}>KELELA Admin</Link>
               {import.meta.env?.VITE_API_DOCS === 'true' && (
