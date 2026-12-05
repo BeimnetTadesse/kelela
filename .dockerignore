@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.*
+**/seed_credentials.local.txt
+**/dist
+apps/mobile/android
+apps/mobile/.expo
+apps/mobile/ios

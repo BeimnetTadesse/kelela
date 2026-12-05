@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+.DS_Store
+backend/seed_credentials.local.txt
+*.apk
+# The one build offered for download: the website host builds from Git, so it must be there.
+!apps/access/public/downloads/lumi.apk
+*.keystore
+*.jks
