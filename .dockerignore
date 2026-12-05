@@ -10,3 +10,4 @@
 apps/mobile/android
 apps/mobile/.expo
 apps/mobile/ios
+**/dev_mail.local.txt

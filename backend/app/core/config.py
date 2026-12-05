@@ -8,6 +8,10 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://localhost/kelal"
     cors_origins: str = "http://localhost:5173"
+    # Folder holding the built website. When set, this service serves the website as well as the API.
+    web_dir: str = ""
+    # Show the interactive API documentation even in production.
+    api_docs: bool = False
     environment: str = "development"
     # Fictional demo entries on the emergency page. Never exported when environment=production.
     emergency_include_synthetic: bool = False
