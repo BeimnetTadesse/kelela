@@ -1,0 +1,52 @@
+# Run from the deploy/ folder:  docker compose up -d --build
+name: kelela
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kelal
+      POSTGRES_DB: kelal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in deploy/.env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kelal -d kelal"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENVIRONMENT: production
+      ENABLE_PROVIDER_SIMULATOR: "false"
+      RAG_ALLOW_UNREVIEWED: "false"
+      DATABASE_URL: postgresql+psycopg://kelal:${DB_PASSWORD}@db:5432/kelal
+      PLATFORM_DATABASE_URL: postgresql+psycopg://kelal_platform:${PLATFORM_DB_PASSWORD:?set PLATFORM_DB_PASSWORD in deploy/.env}@db:5432/kelal
+      CORS_ORIGINS: https://${DOMAIN}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddydata:/data
+    depends_on:
+      - api
+
+volumes:
+  dbdata:
+  caddydata:

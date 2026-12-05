@@ -1,0 +1,47 @@
+# Run the whole system on this computer, using the keys already in backend/.env.
+#   docker compose -f deploy/docker-compose.local.yml up -d --build      then open http://localhost:8080
+# Local rehearsal only: the database has no password and is not reachable from outside Docker.
+name: kelela-local
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: kelal
+      POSTGRES_DB: kelal
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - localdb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kelal -d kelal"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    env_file: ../backend/.env
+    environment:
+      ENVIRONMENT: development
+      ENABLE_PROVIDER_SIMULATOR: "false"
+      RAG_ALLOW_UNREVIEWED: "false"
+      DATABASE_URL: postgresql+psycopg://kelal@db:5432/kelal
+      PLATFORM_DATABASE_URL: postgresql+psycopg://kelal_platform@db:5432/kelal
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    environment:
+      DOMAIN: ":80"
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  localdb:
