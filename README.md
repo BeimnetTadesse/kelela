@@ -400,7 +400,7 @@ Android app (needs Android Studio and JDK 21, with the API running): `cd apps/mo
 
 A fresh install has fictional demo data and no approved documents. Load and approve them with `rag-ingest` and
 `rag-approve` (`python -m app.cli --help`). Demo sign-ins are written to `backend/seed_credentials.local.txt`.
-Hosting guides: [Render and Vercel](docs/DEPLOY_VERCEL_RENDER.md), [own server](docs/DEPLOYMENT.md).
+Hosting files are in `deploy/`: `render.Dockerfile` for Render, and `docker-compose.yml` with `env.example` for your own server.
 
 **Tests (2026-12-05):** backend 927 passed (`pytest`), website 224 passed (`npm test`), app 32 passed (`npm test`).
 
