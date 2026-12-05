@@ -1,0 +1,134 @@
+{
+  "_note": "Metadata is only what the files themselves state. issuer/licence marked 'confirm' must be checked by the project team before approval. Originals stay in the folder given by --dir (default: your Telegram Desktop downloads); they are never stored in the database.",
+  "documents": [
+    {
+      "file": "GBV-Pocket-Guide-Amharic.pdf",
+      "title": "GBV Pocket Guide (Amharic)",
+      "issuer": "Issuer to confirm (Ethiopia GBV Pocket Guide)",
+      "category": "survivor_support",
+      "language": "am",
+      "licence": "unknown: confirm before use"
+    },
+    {
+      "file": "GBV-Pocket-Guide-Tigrinya.pdf",
+      "title": "GBV Pocket Guide (Tigrinya)",
+      "issuer": "Issuer to confirm (Ethiopia GBV Pocket Guide)",
+      "category": "survivor_support",
+      "language": "ti",
+      "ingest": false,
+      "skip_reason": "Tigrinya is not a release language: English and Amharic only."
+    },
+    {
+      "file": "GBV-Pocket-Guide-Oromifa.pdf",
+      "title": "GBV Pocket Guide (Afaan Oromo)",
+      "issuer": "Issuer to confirm (Ethiopia GBV Pocket Guide)",
+      "category": "survivor_support",
+      "language": "om",
+      "ingest": false,
+      "skip_reason": "Afaan Oromo is not a release language: English and Amharic only."
+    },
+    {
+      "file": "GBV-Case-Management-System-Manual.pdf",
+      "title": "GBV Case Management System",
+      "issuer": "Ethiopian Network of Women Shelters (ENWS)",
+      "category": "case_management",
+      "language": "en",
+      "publication_date": "2025-09-01",
+      "licence": "unknown: confirm before use"
+    },
+    {
+      "file": "Working_Manual_for_Survivors_of_VAWG_Shelter_Counselors_Draft_4.pdf",
+      "title": "Working Manual for Survivors of Violence against Women and Girls: Counselors in shelters, one stop centers and hotlines (Draft 4)",
+      "issuer": "Issuer to confirm (Addis Ababa, Ethiopia)",
+      "category": "survivor_support",
+      "language": "en",
+      "publication_date": "2021-10-01",
+      "licence": "unknown: DRAFT document, confirm permission before use"
+    },
+    {
+      "file": "WHO-eng.pdf",
+      "title": "Clinical management of rape and intimate partner violence in emergencies: Training curriculum for health workers, Facilitator guide",
+      "issuer": "WHO (confirm co-publishers)",
+      "category": "health",
+      "language": "en",
+      "licence": "unknown: confirm (WHO licence)"
+    },
+    {
+      "file": "WHO1-eng.pdf",
+      "title": "Clinical management of rape and intimate partner violence survivors: Developing protocols for use in humanitarian settings",
+      "issuer": "WHO (confirm co-publishers)",
+      "category": "health",
+      "language": "en",
+      "publication_date": "2022-05-25",
+      "licence": "unknown: confirm (WHO licence)"
+    },
+    {
+      "file": "how_ai_is_exacerbating_technology_facilitated_violence_against_women.pdf",
+      "title": "How AI is exacerbating technology-facilitated violence against women and girls",
+      "issuer": "UN Women",
+      "category": "tfgbv",
+      "language": "en",
+      "publication_date": "2025-01-01",
+      "licence": "CC BY-NC-ND 3.0 IGO (stated in the document; no derivatives, so answers must quote and cite, not rewrite it)"
+    },
+    {
+      "file": "criminal code.pdf",
+      "title": "The Criminal Code of the Federal Democratic Republic of Ethiopia, 2004",
+      "issuer": "Federal Democratic Republic of Ethiopia",
+      "category": "law",
+      "language": "en",
+      "licence": "public law text; confirm this is the official copy (the Amharic text is the authoritative one)"
+    },
+    {
+      "file": "2026_UNICEF_Gender-based violence and alternative care_v06.pdf",
+      "title": "Gender-based violence and alternative care: Intersections, risks and pathways to safer futures (White Paper)",
+      "issuer": "UNICEF ECARO with Tsunagu",
+      "category": "background",
+      "language": "en",
+      "publication_date": "2026-10-06",
+      "licence": "unknown: v06 may be a draft, confirm before use",
+      "ingest": false,
+      "skip_reason": "Background report; left out to save time (free-tier daily embedding quota)."
+    },
+    {
+      "file": "Ethiopia - CPE - Country Programme Evaluation Report.pdf",
+      "title": "UNFPA Ethiopia Country Programme Evaluation 2020-2025: Evaluation Report",
+      "issuer": "UNFPA",
+      "category": "statistics",
+      "language": "en",
+      "publication_date": "2024-09-01",
+      "licence": "unknown: confirm before use",
+      "ingest": false,
+      "skip_reason": "Programme evaluation report: very large and little survivor-support content; left out to save time."
+    },
+    {
+      "file": "United Nations Ethiopia Annual Results Report_Final.pdf",
+      "title": "United Nations Ethiopia Annual Results Report, July 2022 to June 2023",
+      "issuer": "United Nations Ethiopia",
+      "category": "statistics",
+      "language": "en",
+      "publication_date": "2024-05-20",
+      "licence": "unknown: confirm before use",
+      "ingest": false,
+      "skip_reason": "Background report; left out to save time (free-tier daily embedding quota)."
+    },
+    {
+      "file": "kelela_about_en.md",
+      "title": "About KELELA (platform help)",
+      "issuer": "KELELA project team (prototype)",
+      "category": "platform",
+      "language": "en",
+      "licence": "Project-owned text",
+      "_dir": "kb/platform"
+    },
+    {
+      "file": "kelela_about_am.md",
+      "title": "ስለ ኬለላ (የመድረክ እገዛ)",
+      "issuer": "KELELA project team (prototype)",
+      "category": "platform",
+      "language": "am",
+      "licence": "Project-owned text; Amharic is a DRAFT, needs native-speaker review",
+      "_dir": "kb/platform"
+    }
+  ]
+}
