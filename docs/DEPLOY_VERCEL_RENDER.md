@@ -94,6 +94,10 @@ The first is a **new** `PAYLOAD_KEY` (do not reuse your laptop's). The second is
 | `ENABLE_PROVIDER_SIMULATOR` | `false` |
 | `RAG_ALLOW_UNREVIEWED` | `false` |
 | `CORS_ORIGINS` | your Vercel address (fill in after step 5) |
+| `RESEND_API_KEY` | key from [Resend](https://resend.com). It is a web API, so it works although Render's free plan [blocks SMTP ports](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports) |
+| `MAIL_FROM` | an address on a domain you verified in Resend; without it only the Resend account owner receives codes |
+
+Without the key, staff sign in with the authenticator app only.
 
 Use a Gemini key whose project has billing enabled before real people type anything
 ([terms](https://ai.google.dev/gemini-api/terms)).

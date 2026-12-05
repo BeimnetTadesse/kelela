@@ -12,7 +12,7 @@ collecting evidence.*
 - [KELELA Access: for survivors](#kelela-access-for-survivors)
 - [Accessibility for blind and low-vision users](#accessibility-for-blind-and-low-vision-users)
 - [Lumi: the mobile app](#lumi-the-mobile-app)
-- [KELELA Connect: for providers](#kelela-connect-for-providers)
+- [KELELA Providers: for service organisations](#kelela-providers-for-service-organisations)
 - [KELELA Admin: for administrators](#kelela-admin-for-administrators)
 - [How a request works](#how-a-request-works)
 - [The AI guide](#the-ai-guide)
@@ -34,7 +34,7 @@ to the danger. KELELA puts urgent help first, explains options in plain language
 |---|---|---|
 | **KELELA Access** (website) | Survivors and people helping them | Get help now, plain information, service search, consented contact requests, online abuse tools, rights |
 | **Lumi** (mobile app) | Survivors | The same support, plus game disguise, encrypted evidence record, safety check-in, help near her |
-| **KELELA Connect** | Service providers | Inbox of consented requests, replies and status updates, their organisation's listing |
+| **KELELA Providers** | Service providers | Inbox of consented requests, replies and status updates, their organisation's listing |
 | **KELELA Admin** | Platform administrators | Organisations, services, emergency numbers, knowledge review, staff accounts, audit trail |
 | **AI guide** | Survivors, on the website and app | Answers in Amharic or English from verified documents, by text or voice |
 
@@ -51,7 +51,7 @@ No account is needed.
 | **Online abuse** | Threats, shared images, blackmail, fake accounts and phone spying: a checklist, reporting links for platforms, account-safety steps and a private incident record. |
 | **Know your rights** | Short points on Ethiopian law with linked sources, searchable. |
 | **Request contact and My requests** | She chooses what to share, reviews it, consents, follows the status and can withdraw. |
-| **Guide chat** | A floating AI assistant on survivor pages. It works in **Amharic and English**: she can type or speak her question in either language, and have the answer read aloud in that language (using the voices on her device). |
+| **Guide chat** | A floating AI assistant on survivor pages. It works in **Amharic and English**: she can type or speak her question in either language, and have the answer read aloud in that language. |
 | **Get the App** | Android download with version, size, screenshots and install warnings. |
 | **About us** | What KELELA is, its parts, how a request works and what it will not do. |
 | **Accessibility** | Keyboard and screen reader commands for blind and low-vision users, linked from the footer. |
@@ -102,11 +102,11 @@ About. It adds tools that belong on a phone:
 |---|---|---|---|---|
 | <img src="docs/screens/home.png" width="160" alt="App home screen"> | <img src="docs/screens/help.png" width="160" alt="Get help now screen"> | <img src="docs/screens/checkin.png" width="160" alt="Safety check-in screen"> | <img src="docs/screens/hidden.png" width="160" alt="Game screen shown after hiding"> | <img src="docs/screens/settings.png" width="160" alt="Settings screen"> |
 
-## KELELA Connect: for providers
+## KELELA Providers: for service organisations
 
 For hospitals, legal aid, shelters, counselling and other services, at `/provider/login`.
 
-1. **Sign in** with a password and a one-time code from an authenticator app.
+1. **Sign in** with a password and a one-time code, sent by email or taken from an authenticator app.
 2. **Overview:** what needs attention, requests by status and by service, recent activity.
 3. **Requests:** an inbox of their own organisation's requests only. The list shows no personal details.
 4. **Open a request:** this tells her it has been seen and is recorded in the audit trail. Only now do the details she
@@ -193,7 +193,8 @@ verified information.
 - **Website and app in five languages:** English, አማርኛ (Amharic), Afaan Oromoo, ትግርኛ (Tigrinya) and العربية (Arabic,
   right to left on the website). The provider and admin workspaces are in English.
 - **AI guide in Amharic and English:** type or speak in either; the recording is turned into text and not saved.
-- **Read aloud** in the answer's language with the device's voices, preferring a woman's voice. The app can read
+- **Read aloud** in the answer's language. The device's voices are used, preferring a woman's voice, except that on the
+  website Amharic answers are read with audio made by Gemini, so the answer's text is sent to Google. The app can read
   answers automatically if she turns that on.
 
 ## Safety and privacy
@@ -201,7 +202,7 @@ verified information.
 - No accounts for survivors. Browsing creates nothing on the server.
 - The server checks consent: recipient, purpose and exact fields must match, or no request is made.
 - Questions are not stored or logged by KELELA. They are sent to Google's Gemini to be answered.
-- Two-step sign-in is mandatory for staff and administrators. Organisations see only their own requests.
+- Two-step sign-in (emailed code or authenticator app) is mandatory for staff and administrators. Organisations see only their own requests.
 - Nothing hidden or automatic on the phone: no secret capture, upload or alert.
 - It **cannot** erase browser history or screenshots, hide that an app is installed, protect a monitored phone, or
   guarantee that anyone will answer.
@@ -228,7 +229,7 @@ flowchart LR
 
 | Part | Technology |
 |---|---|
-| API | Python 3.11, FastAPI, SQLAlchemy 2, Alembic (11 migrations), Pydantic |
+| API | Python 3.11, FastAPI, SQLAlchemy 2, Alembic (12 migrations), Pydantic |
 | Database | PostgreSQL with `pgvector` and `pg_trgm`, 23 tables |
 | Website | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Hook Form, Zod |
 | Mobile | Expo / React Native, expo-router, secure storage, local notifications |
@@ -236,7 +237,7 @@ flowchart LR
 | Security | Argon2 passwords, TOTP codes, Fernet-encrypted contact details, HttpOnly SameSite=Strict cookies |
 | Deployment | Docker, Docker Compose, Caddy; or Vercel (website) + Render (API and database) |
 
-All 71 endpoints are described in the [API reference](docs/API.md).
+All 74 endpoints are described in the [API reference](docs/API.md).
 
 ## Run it
 

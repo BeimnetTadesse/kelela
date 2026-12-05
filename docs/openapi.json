@@ -422,6 +422,64 @@
         }
       }
     },
+    "/api/v1/assistant/speech": {
+      "post": {
+        "tags": [
+          "assistant"
+        ],
+        "summary": "Speech",
+        "description": "Read an answer aloud for devices without an Amharic voice. POST, so the text is never in a URL;\nthe text and the audio are not stored.",
+        "operationId": "speech_api_v1_assistant_speech_post",
+        "parameters": [
+          {
+            "name": "X-Kelela-Client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Kelela-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpeechRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/assistant/transcribe": {
       "post": {
         "tags": [
@@ -890,6 +948,54 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/staff/mfa/email": {
+      "post": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Mfa Email",
+        "description": "Send a fresh code to the account's own address.",
+        "operationId": "mfa_email_api_v1_staff_mfa_email_post",
+        "parameters": [
+          {
+            "name": "X-Kelela-Client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Kelela-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1426,6 +1532,53 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/platform/mfa/email": {
+      "post": {
+        "tags": [
+          "platform"
+        ],
+        "summary": "Mfa Email",
+        "operationId": "mfa_email_api_v1_platform_mfa_email_post",
+        "parameters": [
+          {
+            "name": "X-Kelela-Client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Kelela-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5188,6 +5341,21 @@
         },
         "type": "object",
         "title": "SourcePatch"
+      },
+      "SpeechRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "SpeechRequest"
       },
       "StaffIn": {
         "properties": {

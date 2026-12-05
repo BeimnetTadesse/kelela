@@ -1,6 +1,6 @@
 # KELELA API reference
 
-JSON over HTTPS, all under `/api/v1`. 71 endpoints. The machine-readable version is [openapi.json](openapi.json)
+JSON over HTTPS, all under `/api/v1`. 74 endpoints. The machine-readable version is [openapi.json](openapi.json)
 (OpenAPI 3; it can be imported into Postman or Swagger Editor).
 
 | | |
@@ -120,6 +120,7 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 | `POST /api/v1/assistant/ask` ✱ | Public | body [AskRequest](#askrequest) |
 | `POST /api/v1/assistant/chat` ✱ | Public | body [ChatRequest](#chatrequest) |
 | `POST /api/v1/assistant/feedback` ✱ | Public | body [FeedbackRequest](#feedbackrequest) |
+| `POST /api/v1/assistant/speech` ✱ | Public | body [SpeechRequest](#speechrequest) |
 | `POST /api/v1/assistant/transcribe` ✱ | Public | query `language` |
 
 - `GET /api/v1/knowledge/cards`: Only cards that pass the review gate right now. Returns list of [CardListItem](#cardlistitem).
@@ -127,6 +128,7 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 - `POST /api/v1/assistant/ask`: POST so the question is never in a URL. The question is not stored or logged. Retrieval only: returns reviewed cards or a safe fallback, no generated text. Returns [AskResponse](#askresponse).
 - `POST /api/v1/assistant/chat`: POST so the question is never in a URL. The question and answer are not stored or logged. `outcome` is one of `answered`, `cards`, `fallback`, `off_topic`, `emergency`, `refused`, `unavailable`. 20 per minute by default. Returns [ChatResponse](#chatresponse).
 - `POST /api/v1/assistant/feedback`: Content-free: which kind of problem, in which language, for which source chunks. No question text. 204, no body. 30 per minute. Carries no question text.
+- `POST /api/v1/assistant/speech`: Read an answer aloud for devices without an Amharic voice. POST, so the text is never in a URL; the text and the audio are not stored.
 - `POST /api/v1/assistant/transcribe`: Optional voice input. The recording is held in memory for this one request and never saved. The transcript is returned to the person to check and edit before anything is asked. The body is the raw recording (not JSON): `audio/webm`, `ogg`, `mp4`, `mpeg`, `wav`, `x-wav` or `aac`, up to 4 MB. Query `language`: `auto`, `en`, `am`. Returns `{"transcript": "..."}`. 10 per minute. Errors: 413, 415, 503.
 
 ## Contact requests (survivor)
@@ -154,6 +156,7 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 | `POST /api/v1/staff/login` ✱ | Public | body [LoginIn](#loginin) |
 | `GET /api/v1/staff/mfa` | Password step done | nothing |
 | `POST /api/v1/staff/mfa/verify` ✱ | Password step done | body [CodeIn](#codein) |
+| `POST /api/v1/staff/mfa/email` ✱ | Password step done | nothing |
 | `POST /api/v1/staff/logout` ✱ | Public | nothing |
 | `GET /api/v1/staff/me` | Provider staff | nothing |
 | `GET /api/v1/staff/referrals` | Provider staff | query `status`, query `service_id`, query `q`, query `sort`, query `limit`, query `offset` |
@@ -166,6 +169,7 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 
 - `POST /api/v1/staff/login`: Sets cookie `kelela_staff`; returns `{"mfa_required": true, "enrolled": bool}`. 10 per minute; repeated failures lock the account. 401 `login_failed`.
 - `GET /api/v1/staff/mfa`: Before first enrolment also returns the authenticator `secret` and `otpauth_uri`.
+- `POST /api/v1/staff/mfa/email`: Send a fresh code to the account's own address.
 - `GET /api/v1/staff/referrals`: Content-free list: kind of help, status and times. The contact details are not here. Filters apply only inside the signed-in staff member's own organisation. Query: `status` max length `120`; `service_id`; `q` max length `60`; `sort` pattern `^(newest\|oldest\|deadline)$`, default `newest`; `limit` min `1`, max `200`, default `100`; `offset` min `0`, default `0`.
 - `GET /api/v1/staff/overview`: Counts and attention items for the signed-in organisation only. No survivor content.
 - `GET /api/v1/staff/organisation`: Read-only: the signed-in organisation and its services as the directory holds them.
@@ -180,6 +184,7 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 | `POST /api/v1/platform/login` ✱ | Public | body [LoginIn](#loginin) |
 | `GET /api/v1/platform/mfa` | Password step done | nothing |
 | `POST /api/v1/platform/mfa/verify` ✱ | Password step done | body [CodeIn](#codein) |
+| `POST /api/v1/platform/mfa/email` ✱ | Password step done | nothing |
 | `POST /api/v1/platform/logout` ✱ | Public | nothing |
 | `GET /api/v1/platform/me` | Platform admin | nothing |
 | `GET /api/v1/platform/organisations` | Platform admin | nothing |
@@ -595,6 +600,12 @@ curl -b jar -X POST http://127.0.0.1:8000/api/v1/referrals -H 'Content-Type: app
 | `title` | string or null | no | min length `5`, max length `200` |
 | `publisher` | string or null | no | min length `3`, max length `200` |
 | `note` | string or null | no | max length `1000` |
+
+### SpeechRequest
+
+| Field | Type | Required | Rules |
+|---|---|---|---|
+| `text` | string | yes | min length `1`, max length `3000` |
 
 ### StaffIn
 
