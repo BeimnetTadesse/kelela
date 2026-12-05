@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Neutral title on purpose (FR-02). -->
+    <title>Information</title>
+  </head>
+  <body class="bg-[#F0FAF8] text-slate-900 lg:flex lg:h-dvh lg:flex-col lg:overflow-hidden">
+    <!--
+      FR-26: static page. It never calls the AI, the vector index, the referral service or the
+      API. Everything in the HTML below already works with JavaScript off. The script only adds
+      verified entries from /emergency-data.json (a static file), the optional nearby map, and the
+      message tools. Nothing here sends anything anywhere.
+    -->
+    <p class="bg-amber-100 px-4 py-2 text-center text-sm text-amber-950" role="note">
+      Prototype, not a real service. Numbers and places come from public listings and have not been checked by KELELA yet.
+    </p>
+
+    <a href="#content" class="sr-only rounded-md bg-white px-4 py-3 font-semibold text-teal-900 focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50">Skip to main content</a>
+
+    <header class="bg-teal-900 text-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3 lg:px-8">
+        <a href="/" class="inline-flex min-h-11 items-center gap-2 rounded-md font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6" /></svg>
+          Back to KELELA
+        </a>
+        <button type="button" id="quick-exit" class="inline-flex min-h-11 items-center gap-2 rounded-lg border-2 border-white bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white hover:text-teal-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <svg aria-hidden="true" viewBox="0 0 20 20" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M12 7l3 3-3 3M15 10H8" /></svg>
+          Leave this page quickly
+        </button>
+      </div>
+    </header>
+
+    <p id="lang-note" class="mx-auto mt-4 hidden max-w-7xl rounded bg-sky-50 p-3 text-sm text-sky-950" role="status">
+      This language is waiting for native-speaker and practitioner review, so this page is shown in English for now.
+    </p>
+
+    <main id="content" class="mx-auto w-full max-w-7xl px-5 pb-6 pt-4 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-6 lg:px-8" tabindex="-1">
+      <div id="contact-column" class="lg:min-h-0 lg:overflow-y-auto lg:pe-2">
+      <h1 class="text-2xl font-semibold tracking-tight text-teal-900">Get help now</h1>
+      <div id="quick-calls" class="mt-2 grid grid-cols-3 gap-2"></div>
+      <p class="mt-3 text-sm leading-relaxed text-slate-700">
+        Pick what you need. Everything you need is on this page: no account, no form, no questions.
+        KELELA does not watch, track, send help to, or contact anyone for you. It uses your location only if you tap the button for it, and never saves or sends it.
+      </p>
+      <p id="call-note" class="mt-3 rounded-xl bg-white px-4 py-3 text-sm text-slate-700 ring-1 ring-slate-200" role="note">
+        Call buttons work on phones and other devices that can place calls. On a computer or tablet they may do nothing: dial the number from another phone, or copy it.
+      </p>
+
+      <div class="mt-4 space-y-4">
+        <section id="card-police" class="scroll-mt-4 overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(23,56,95,.08)] ring-1 ring-slate-200" aria-labelledby="h-danger">
+          <h2 id="h-danger" class="bg-red-700 px-4 py-2.5 text-lg font-semibold text-white">Police: danger now</h2>
+          <div class="space-y-3 p-4">
+            <p class="text-base leading-relaxed" id="danger-generic">
+              If you are in danger right now, go to the nearest police unit or hospital, or ask someone near you to help you get there.
+            </p>
+            <ul id="danger-list" class="space-y-3"></ul>
+            <p id="danger-none" class="rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+              No verified emergency number is available in this prototype. KELELA only shows a number after a named person has checked it, and hides it again when the check expires.
+            </p>
+            <div class="rounded-xl bg-teal-100/60 p-4">
+              <h3 class="font-semibold text-teal-900">What to say</h3>
+              <p class="mt-1 text-lg">"I need help. Someone is hurting me. I am at ... (say where you are)."</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="card-medical" class="scroll-mt-4 overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(23,56,95,.08)] ring-1 ring-slate-200" aria-labelledby="h-medical">
+          <h2 id="h-medical" class="bg-teal-800 px-4 py-2.5 text-lg font-semibold text-white">Medical help</h2>
+          <div class="space-y-3 p-4">
+            <p class="text-base leading-relaxed">If there has been sexual violence, go as soon as you can. It is still worth going later.</p>
+            <p class="text-base leading-relaxed">
+              Go to the nearest hospital or health facility. Some hospitals have a One-Stop Centre that offers medical care, police and legal advice together, but not every area has one.
+            </p>
+            <ul id="medical-numbers" class="space-y-3"></ul>
+          </div>
+        </section>
+
+        <section id="card-talk" class="scroll-mt-4 overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(23,56,95,.08)] ring-1 ring-slate-200" aria-labelledby="h-talk">
+          <h2 id="h-talk" class="bg-slate-800 px-4 py-2.5 text-lg font-semibold text-white">Talk to a person</h2>
+          <div class="space-y-3 p-4">
+            <p class="text-base leading-relaxed">You can talk to a person for confidential advice. This is not an emergency service.</p>
+            <ul id="talk-list" class="space-y-3"></ul>
+            <p id="talk-none" class="rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+              No verified helpline number is available in this prototype yet.
+            </p>
+            <a href="/services" class="k-btn k-btn-primary">Find a counsellor or support centre</a>
+          </div>
+        </section>
+
+        <section id="nearby" class="scroll-mt-4 overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(23,56,95,.08)] ring-1 ring-slate-200" aria-labelledby="h-nearby">
+          <h2 id="h-nearby" class="bg-teal-900 px-4 py-2.5 text-lg font-semibold text-white">Find help near you</h2>
+          <div class="p-4">
+            <p class="text-sm leading-relaxed text-slate-700">Choose your region, or tap the button to use your location. Your location stays on this device: it is not sent, saved or shared.</p>
+            <label class="mt-3 block text-sm font-semibold" for="region">Choose your region:</label>
+            <select id="region" class="k-input mt-1 w-full">
+              <option value="">No region chosen</option>
+            </select>
+            <div id="nearby-mount" class="mt-4"></div>
+          </div>
+        </section>
+      </div>
+
+      <p id="load-note" class="mt-4 hidden rounded-xl bg-white p-4 text-sm shadow-sm ring-1 ring-slate-200" role="status"></p>
+
+      <p class="mt-6 text-sm text-slate-600">
+        Choosing a region or using your location only works on your device: nothing is sent, saved or shared by KELELA. Leaving this page quickly cannot erase your browser history, screenshots, or records kept by your network or phone company.
+        <span id="updated"></span>
+      </p>
+      </div>
+      <section id="map-column" aria-label="Map of nearby places" class="mt-5 scroll-mt-4 lg:mt-0 lg:min-h-0">
+        <div id="map-mount" class="flex flex-col gap-2 lg:h-full lg:min-h-0"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/emergency/main.ts"></script>
+  </body>
+</html>

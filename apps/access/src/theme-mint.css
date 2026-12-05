@@ -1,0 +1,52 @@
+/* The chosen look (2026-12-05): mint and teal with serif headings. It overrides the blue tokens in index.css.
+   #3ab7a9 (teal-500) is decoration only: white text on it is unreadable for many people, so buttons and links use
+   the darker 700 and 800 steps. */
+:root {
+  --font-serif: Georgia, "Noto Serif", "Noto Serif Ethiopic", "Kefa", "Noto Naskh Arabic", "Times New Roman", serif;
+
+  --color-teal-50: #eefaf8;
+  --color-teal-100: #d9f3ee;
+  --color-teal-200: #b9e7df;
+  --color-teal-300: #8dd6ca;
+  --color-teal-400: #5cc3b4;
+  --color-teal-500: #3ab7a9;
+  --color-teal-600: #1f8d82;
+  --color-teal-700: #15756c;
+  --color-teal-800: #12726a;
+  --color-teal-900: #1f3735;
+  --color-teal-950: #132423;
+
+  --color-stone-50: #f0faf8;
+  --color-slate-50: #f6fcfb;
+  --color-slate-100: #e8f5f2;
+  --color-slate-200: #d6e9e5;
+  --color-slate-300: #c2dbd6;
+  --color-slate-400: #7b9b96;
+  --color-slate-500: #5f7b77;
+  --color-slate-600: #4d6562;
+  --color-slate-700: #3d5351;
+  --color-slate-800: #2b3f3d;
+  --color-slate-900: #203230;
+
+  --color-sky-100: #d9f3ee;
+  --color-sky-200: #b9e7df;
+  --color-sky-600: #15756c;
+  --color-indigo-700: #1f4a46;
+
+  --shadow-card: 0 1px 2px rgb(31 55 53 / 0.05), 0 4px 14px rgb(31 55 53 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(31 55 53 / 0.07), 0 12px 28px rgb(31 55 53 / 0.11);
+}
+
+h1, h2, h3 { font-family: var(--font-serif); }
+
+/* The two top banners (Home, About) are light with dark serif text. `k-hero` has no style in the blue look. */
+.k-navy.k-hero { background: linear-gradient(135deg, #f3fcfa, #e1f6f1); color: var(--color-slate-900); border: 1px solid var(--color-teal-200); }
+.k-hero h1 { color: var(--color-teal-900); }
+.k-hero .text-teal-100, .k-hero .text-teal-50 { color: var(--color-slate-700); }
+.k-hero .text-white { color: var(--color-teal-800); }
+.k-hero .bg-white\/10, .k-hero .bg-white\/15 { background-color: var(--color-teal-100); }
+.k-hero button.border { border: 2px solid var(--color-teal-700); background-color: transparent; }
+.k-hero button.border:hover { background-color: #fff; }
+.k-hero button.bg-white { background-color: var(--color-teal-800); color: #fff; }
+.k-hero a.border { border: 2px solid var(--color-teal-700); }
+.k-hero a.border:hover { background-color: #fff; }

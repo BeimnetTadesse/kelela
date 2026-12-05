@@ -1,0 +1,43 @@
+// English text for My requests. PROTOTYPE TEXT, not reviewed by experts.
+export const myRequestsText = {
+  heading: 'My requests',
+  simulated: 'SIMULATED: these requests exist only in this prototype. No real service has received them.',
+  intro: 'You see only requests made from this browser. If you close the browser or use Leave this page quickly, this list is no longer connected to you.',
+  noNotifications: 'KELELA does not send you notifications. Check back here when it is safe for you.',
+  empty: 'You have no requests.',
+  loadError: 'Your requests could not be loaded.',
+  statusLabel: 'Status',
+  sentLabel: 'Sent',
+  sharedLabel: 'Shared with them',
+  history: 'What happened',
+  notGuaranteed: 'A request does not guarantee a service. Statuses only describe progress, not your safety.',
+  statusNames: {
+    submitted: 'Submitted', acknowledged: 'Opened', accepted: 'Accepted', in_progress: 'In progress', closed: 'Closed',
+    declined: "Can't help", cancelled: 'Withdrawn', no_response: 'No response',
+  } as Record<string, string>,
+  codeNames: {
+    contact_attempted: 'They tried to contact you the way you chose', contact_made: 'They spoke or messaged with you',
+    support_arranged: 'A next step or appointment is set', out_of_scope: 'Not the kind of help they offer',
+    no_capacity: 'They have no capacity right now', not_served_here: 'They do not serve your area', other: 'Other reason',
+    no_contact_possible: 'They could not reach you', survivor_declined: 'You told them you no longer need it',
+  } as Record<string, string>,
+  fieldNames: {
+    contact_method: 'way to contact you', contact_window: 'safe time', contact_detail: 'phone number', language: 'language',
+    region: 'region', alias: 'first name or nickname', case_type: 'type of legal help', appointment_slot: 'appointment time',
+    pre_arrival_window: 'when you might arrive',
+  } as Record<string, string>,
+  withdraw: 'Withdraw this request',
+  withdrawing: 'Withdrawing...',
+  confirmUnopened: 'They have not opened it. If you withdraw, the details you gave are deleted.',
+  confirmOpened:
+    'They have already opened it. If you withdraw, they will be told. KELELA cannot take back what they have read, and they must handle it under their agreement.',
+  confirmWithdraw: 'Yes, withdraw',
+  keep: 'Keep it',
+  withdrawFailed: 'It could not be withdrawn. Please try again.',
+  alternativesHeading: 'Other ways to get help',
+  alternativeDirect: 'Contact this service directly:',
+  alternativeServices: 'Find other services',
+  alternativeEmergency: 'Get help now',
+  alternativeGuide: "Talk to the KELELA Guide",
+  noForwarding: 'Your request was not sent anywhere else. A new request needs your new consent.',
+}
