@@ -17,6 +17,7 @@ from app.core.cookies import PLATFORM_COOKIE
 from app.db.models import AuditEvent, PlatformSession, PlatformUser
 from app.db.platform_session import get_platform_db
 from app.modules.referrals import crypto
+from app.modules.staff import email_code
 from app.modules.staff.auth import ISSUER, _DUMMY, _hash_token, ph
 
 UNAUTH = {"code": "unauthorised", "message": "Please sign in."}
@@ -44,7 +45,7 @@ def provisioning_uri(u: PlatformUser) -> str:
     return pyotp.TOTP(secret_for(u)).provisioning_uri(name=u.email, issuer_name=ISSUER + " platform")
 
 
-def password_step(db: Session, email: str, password: str, response: Response) -> PlatformUser:
+def password_step(db: Session, email: str, password: str, response: Response) -> tuple[PlatformUser, PlatformSession]:
     u = db.scalar(select(PlatformUser).where(PlatformUser.email == email.strip().lower()))
     now = _now()
     if u is None or not u.active:
@@ -68,12 +69,14 @@ def password_step(db: Session, email: str, password: str, response: Response) ->
         raise LoginFailed()
     u.failed_attempts = 0
     raw = secrets.token_urlsafe(32)
-    db.add(PlatformSession(token_hash=_hash_token(raw), platform_user_id=u.id, mfa_verified=False,
-                           expires_at=now + timedelta(hours=settings.staff_session_hours)))
+    sess = PlatformSession(token_hash=_hash_token(raw), platform_user_id=u.id, mfa_verified=False,
+                           expires_at=now + timedelta(hours=settings.staff_session_hours))
+    db.add(sess)
+    db.flush()
     response.set_cookie(PLATFORM_COOKIE, raw, max_age=settings.staff_session_hours * 3600, path="/", httponly=True,
                         samesite="strict", secure=settings.environment != "development")
     audit(db, "password_ok", u)
-    return u
+    return u, sess
 
 
 def verify_code(db: Session, u: PlatformUser, sess: PlatformSession, code: str) -> bool:
@@ -81,6 +84,10 @@ def verify_code(db: Session, u: PlatformUser, sess: PlatformSession, code: str) 
     if not (code.isdigit() and len(code) == 6):
         audit(db, "mfa_failed", u, outcome="failed")
         return False
+    if email_code.matches(sess, code):
+        sess.mfa_verified = True
+        audit(db, "mfa_ok_email", u)
+        return True
     totp = pyotp.TOTP(secret_for(u))
     now = time.time()
     for off in (0, -1, 1):

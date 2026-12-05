@@ -34,7 +34,7 @@ export type OrgInfo = {
     languages: string[]; access_mode: string; hours: string | null; safe_contact: string[]; summary: string }[]
 }
 export type InboxFilters = { status?: string; service_id?: string; q?: string; sort?: string }
-export type MfaState = { enrolled: boolean; verified: boolean; secret?: string; otpauth_uri?: string }
+export type MfaState = { enrolled: boolean; verified: boolean; secret?: string; otpauth_uri?: string; email?: { to: string; sent: boolean } | null }
 export type Codes = { decline: string[]; close: string[]; progress: string[] }
 
 export class StaffError extends Error {
@@ -60,6 +60,7 @@ const post = (url: string, body?: unknown) =>
 export const staffLogin = (email: string, password: string) => post('/api/v1/staff/login', { email, password }) as Promise<{ mfa_required: boolean; enrolled: boolean }>
 export const mfaState = () => call<MfaState>('/api/v1/staff/mfa')
 export const mfaVerify = (code: string) => post('/api/v1/staff/mfa/verify', { code }) as Promise<{ verified: boolean }>
+export const mfaEmail = () => post('/api/v1/staff/mfa/email') as Promise<{ result: 'sent' | 'wait' | 'failed' | 'off' }>
 export const staffMe = () => call<{ name: string; organisation: string }>('/api/v1/staff/me')
 export const staffLogout = () => post('/api/v1/staff/logout')
 export const inbox = (f: InboxFilters = {}) => {

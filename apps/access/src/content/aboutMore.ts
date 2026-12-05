@@ -20,8 +20,8 @@ const en: AboutMore = {
   layersHeading: 'One system, three parts',
   layers: [
     { title: 'KELELA Access', text: 'For survivors.', points: ['Plain-language information and your rights', 'Find services and get help now', 'Ask a service to contact you, only with your consent'] },
-    { title: 'KELELA Connect', text: 'For service providers.', points: ['Built for hospitals, legal aid, shelters, counselling and others', 'Staff sign in with a password and a one-time code', 'A provider sees only what you agreed to share'] },
-    { title: 'KELELA Intelligence', text: 'For platform administrators.', points: ['Manage organisations, services and emergency numbers', 'Documents are used only after a named person approves them', 'Counts without names; very small counts are hidden'] },
+    { title: 'KELELA Providers', text: 'For service providers.', points: ['Built for hospitals, legal aid, shelters, counselling and others', 'Staff sign in with a password and a one-time code', 'A provider sees only what you agreed to share'] },
+    { title: 'KELELA Admin', text: 'For platform administrators.', points: ['Manage organisations, services and emergency numbers', 'Documents are used only after a named person approves them', 'Counts without names; very small counts are hidden'] },
   ],
   urgentHeading: 'When it is urgent',
   urgentItems: [
@@ -61,8 +61,8 @@ const am: AboutMore = {
   layersHeading: 'አንድ ሥርዓት፣ ሦስት ክፍሎች',
   layers: [
     { title: 'KELELA Access', text: 'ለተጎጂዎች።', points: ['በቀላል ቋንቋ መረጃና መብትዎ', 'አገልግሎት ማግኘትና አሁን እርዳታ ማግኘት', 'በእርስዎ ፈቃድ ብቻ አገልግሎት እንዲያገኝዎት መጠየቅ'] },
-    { title: 'KELELA Connect', text: 'ለአገልግሎት ሰጪዎች።', points: ['ለሆስፒታሎች፣ ለሕግ ድጋፍ፣ ለመጠለያ፣ ለምክርና ለሌሎች የተሠራ', 'ሠራተኞች በይለፍ ቃልና በአንድ ጊዜ ኮድ ይገባሉ', 'አገልግሎት ሰጪ የሚያየው እርስዎ የተስማሙበትን ብቻ ነው'] },
-    { title: 'KELELA Intelligence', text: 'ለመድረኩ አስተዳዳሪዎች።', points: ['ድርጅቶችን፣ አገልግሎቶችንና የአደጋ ቁጥሮችን ማስተዳደር', 'ሰነዶች በስም የተጠቀሰ ሰው ካጸደቃቸው በኋላ ብቻ ይጠቀማሉ', 'ስም የሌለባቸው ቆጠራዎች፤ በጣም ትንሽ ቁጥሮች ይደበቃሉ'] },
+    { title: 'KELELA Providers', text: 'ለአገልግሎት ሰጪዎች።', points: ['ለሆስፒታሎች፣ ለሕግ ድጋፍ፣ ለመጠለያ፣ ለምክርና ለሌሎች የተሠራ', 'ሠራተኞች በይለፍ ቃልና በአንድ ጊዜ ኮድ ይገባሉ', 'አገልግሎት ሰጪ የሚያየው እርስዎ የተስማሙበትን ብቻ ነው'] },
+    { title: 'KELELA Admin', text: 'ለመድረኩ አስተዳዳሪዎች።', points: ['ድርጅቶችን፣ አገልግሎቶችንና የአደጋ ቁጥሮችን ማስተዳደር', 'ሰነዶች በስም የተጠቀሰ ሰው ካጸደቃቸው በኋላ ብቻ ይጠቀማሉ', 'ስም የሌለባቸው ቆጠራዎች፤ በጣም ትንሽ ቁጥሮች ይደበቃሉ'] },
   ],
   urgentHeading: 'አስቸኳይ ሲሆን',
   urgentItems: [

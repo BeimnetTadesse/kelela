@@ -1,3 +1,5 @@
+import { chatAm } from '../content/chat'
+import { ListenButton } from '../components/VoiceControls'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -214,5 +216,23 @@ describe('read-aloud voice', () => {
     expect(pickVoice([v('Google UK English Male', 'en-GB'), v('Google UK English Female', 'en-GB')], 'en')?.name).toMatch(/Female/)
     expect(pickVoice(voices, 'ti')).toBeUndefined()
     expect(pickVoice([v('Flo (English)', 'en-GB'), v('Samantha', 'en-US')], 'en')?.name).toBe('Samantha')
+  })
+})
+
+describe('Amharic read-aloud without a device voice', () => {
+  it('asks the server for audio only when pressed, then plays it', async () => {
+    const play = vi.fn(() => Promise.resolve())
+    vi.stubGlobal('Audio', class { src = ''; play = play; pause = vi.fn(); currentTime = 0; onended = null; onpause = null })
+    URL.createObjectURL = vi.fn(() => 'blob:x')
+    URL.revokeObjectURL = vi.fn()
+    const fetch = vi.fn(() => Promise.resolve(new Response(new Blob(['RIFF']))))
+    vi.stubGlobal('fetch', fetch)
+    render(<ListenButton t={chatAm} text="**ሰላም**። እርዳታ አለ።" lang="am" />)
+    expect(fetch).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: chatAm.listen }))
+    expect(await screen.findByRole('button', { name: chatAm.stopListening })).toBeInTheDocument()
+    expect(fetch).toHaveBeenCalledWith('/api/v1/assistant/speech', expect.objectContaining({ body: JSON.stringify({ text: 'ሰላም። እርዳታ አለ።' }) }))
+    expect(play).toHaveBeenCalledTimes(2) // once silently inside the press, once with the answer
+    vi.unstubAllGlobals()
   })
 })

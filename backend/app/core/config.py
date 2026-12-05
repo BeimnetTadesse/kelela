@@ -1,5 +1,5 @@
 """Typed settings read from environment / backend/.env (never hard-code secrets)."""
-from pydantic import field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     gemini_embedding_model: str = "gemini-embedding-2"
     gemini_embedding_dimension: int = 1536
     gemini_timeout_seconds: int = 30
+    # Speech for read-aloud when the device has no voice for the language (Amharic).
+    gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
+    gemini_tts_voice: str = "Kore"
     # Free-tier embedding quota is 30,000 tokens/minute; ingestion paces itself below this (raise on a paid plan).
     rag_embed_tokens_per_minute: int = 20000
     rag_top_k: int = 6
@@ -48,6 +51,18 @@ class Settings(BaseSettings):
     staff_idle_minutes: int = 30
     staff_max_failed_logins: int = 5
     staff_lockout_minutes: int = 15
+    # Emailed sign-in codes. Off until a sender and either a Brevo key or an SMTP server are set.
+    mail_from: str = ""
+    # Resend web API. Without MAIL_FROM its test sender is used, which only reaches the Resend account owner.
+    resend_api_key: str = Field(default="", validation_alias=AliasChoices("RESEND_API_KEY", "KELELA_RESEND"))
+    brevo_api_key: str = ""
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    email_code_minutes: int = 10
+    # DEV ONLY: write the "email" to backend/dev_mail.local.txt instead of sending it.
+    mail_dev_outbox: bool = False
 
     # Hosting dashboards give "postgresql://..." addresses; name the installed driver (psycopg 3) for them.
     @field_validator("database_url", "platform_database_url")

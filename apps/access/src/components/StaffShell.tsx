@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Logo from './Logo'
 
-// One shell for KELELA Connect (provider staff) and KELELA Intelligence (platform administration):
+// One shell for KELELA Providers (provider staff) and KELELA Admin (platform administration):
 // dark-navy sidebar, slim top bar with the area name and the signed-in person, wide content area.
 // No survivor navigation and no quick-exit here (staff area, FR separation of realms).
 const P = ({ d }: { d: string }) => (
@@ -24,7 +24,7 @@ export type StaffNavItem = { to: string; label: string; icon: keyof typeof ICON 
 export default function StaffShell({
   product, home, items, person, detail, onSignOut, banner, children,
 }: {
-  product: 'Connect' | 'Intelligence'
+  product: 'Providers' | 'Admin'
   home: string
   items: StaffNavItem[]
   person?: string
@@ -43,7 +43,7 @@ export default function StaffShell({
           <Link to={home} aria-label={`KELELA ${product} home`} className="rounded"><Logo product={product} tone="light" /></Link>
         </div>
         {items.length > 0 && (
-          <nav aria-label={product === 'Connect' ? 'Staff' : 'Platform sections'} className="flex flex-wrap gap-1 px-3 pb-3 lg:flex-1 lg:flex-col lg:pb-0">
+          <nav aria-label={product === 'Providers' ? 'Staff' : 'Platform sections'} className="flex flex-wrap gap-1 px-3 pb-3 lg:flex-1 lg:flex-col lg:pb-0">
             {items.map((i) => (
               <NavLink
                 key={i.to}

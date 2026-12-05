@@ -17,7 +17,7 @@ from app.modules.referrals import crypto
 from app.modules.referrals.states import (CLOSE_CODES, DECLINE_CODES, PROGRESS_CODES, PROVIDER, InvalidTransition,
                                           apply_timeouts, record_progress, transition)
 from app.modules.services.service import hidden_reason
-from app.modules.staff import auth
+from app.modules.staff import auth, email_code
 
 router = APIRouter(prefix="/api/v1/staff", tags=["staff"])
 NOT_FOUND = {"code": "not_found", "message": "Not found."}
@@ -43,10 +43,13 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
     if not ratelimit.allow("staff:" + addr, limit=10):
         raise HTTPException(status_code=429, detail={"code": "rate_limited", "message": "Please wait and try again."})
     try:
-        user, _ = auth.password_step(db, body.email, body.password, response)
+        user, sess = auth.password_step(db, body.email, body.password, response)
     except auth.LoginFailed:
         db.commit()  # keep the failure count and audit entry
         raise HTTPException(status_code=401, detail={"code": "login_failed", "message": "Email or password not accepted."})
+    sent = email_code.issue(sess, user.email)
+    if sent in ("sent", "failed"):
+        auth.audit(db, "mfa_email_" + sent, staff=user)
     db.commit()
     # Password alone grants nothing: the next step is mandatory.
     return {"mfa_required": True, "enrolled": user.totp_enrolled}
@@ -55,8 +58,11 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
 @router.get("/mfa")
 def mfa_state(found=Depends(auth.password_session)):
     user, sess = found
-    out = {"enrolled": user.totp_enrolled, "verified": sess.mfa_verified}
-    if not user.totp_enrolled:  # first-time set-up only: shown until the first code is proven
+    email = email_code.state(sess, user.email)
+    out = {"enrolled": user.totp_enrolled, "verified": sess.mfa_verified, "email": email}
+    # First-time authenticator set-up only. Never shown when a code can be emailed: the password alone
+    # must not be enough to enrol a new second factor.
+    if not user.totp_enrolled and email is None:
         out["secret"] = auth.secret_for(user)
         out["otpauth_uri"] = auth.provisioning_uri(user)
     return out
@@ -70,6 +76,17 @@ def mfa_verify(body: CodeIn, found=Depends(auth.password_session), db: Session =
     if not ok:
         raise HTTPException(status_code=401, detail={"code": "mfa_failed", "message": "Code not accepted."})
     return {"verified": True}
+
+
+@router.post("/mfa/email", dependencies=[Depends(require_client_header)])
+def mfa_email(found=Depends(auth.password_session), db: Session = Depends(get_db)):
+    """Send a fresh code to the account's own address."""
+    user, sess = found
+    result = "wait" if sess.mfa_verified else email_code.issue(sess, user.email)
+    if result in ("sent", "failed"):
+        auth.audit(db, "mfa_email_" + result, staff=user)
+    db.commit()
+    return {"result": result}
 
 
 @router.post("/logout", status_code=204, dependencies=[Depends(require_client_header)])

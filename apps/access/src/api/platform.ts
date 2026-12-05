@@ -42,7 +42,8 @@ export type Aggregates = {
 export type AuditRow = { at: string; actor_type: string; action: string; target_type: string | null; outcome: string }
 
 export const login = (email: string, password: string) => post(`${P}/login`, { email, password }) as Promise<{ mfa_required: boolean; enrolled: boolean }>
-export const mfaState = () => call<{ enrolled: boolean; verified: boolean; secret?: string; otpauth_uri?: string }>(`${P}/mfa`)
+export const mfaEmail = () => post(`${P}/mfa/email`) as Promise<{ result: 'sent' | 'wait' | 'failed' | 'off' }>
+export const mfaState = () => call<{ enrolled: boolean; verified: boolean; secret?: string; otpauth_uri?: string; email?: { to: string; sent: boolean } | null }>(`${P}/mfa`)
 export const mfaVerify = (code: string) => post(`${P}/mfa/verify`, { code })
 export const me = () => call<{ name: string; can_verify: boolean; reviewer_roles: string[] }>(`${P}/me`)
 export const logout = () => post(`${P}/logout`)

@@ -3,7 +3,7 @@ import Logo from './Logo'
 
 // Split-screen sign-in for staff areas: brand panel on the left (desktop), form on the right.
 export default function AuthShell({ product, headline, points, children }: {
-  product: 'Connect' | 'Intelligence'
+  product: 'Providers' | 'Admin'
   headline: string
   points: string[]
   children: ReactNode
