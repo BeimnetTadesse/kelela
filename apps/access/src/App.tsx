@@ -20,6 +20,7 @@ import RequestContact from './pages/RequestContact'
 import Rights from './pages/Rights'
 import WhatsHappening from './pages/WhatsHappening'
 import ServiceDetail from './pages/ServiceDetail'
+import Ussd from './pages/Ussd'
 import Services from './pages/Services'
 import { ChatProvider } from './context/Chat'
 import { ServiceFiltersProvider } from './context/ServiceFilters'
@@ -60,6 +61,7 @@ function Routing() {
         <Route path="rights" element={<Rights />} />
         <Route path="app" element={<GetApp />} />
         <Route path="accessibility" element={<Accessibility />} />
+        <Route path="ussd" element={<Ussd />} />
         <Route path="*" element={<Placeholder title={t.notFound} />} />
       </Route>
     </Routes>
