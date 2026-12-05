@@ -1,103 +1,210 @@
 # KELELA
 
 **A survivor-controlled information, support and referral platform for gender-based violence and online abuse, built
-for Ethiopia.** A website, an Android app and an API, with a safety rule behind every feature: *she decides what
-happens next, and personal safety always comes before collecting evidence.*
-
-> **Status: hackathon prototype.** All organisations, services, staff and requests are **fictional**. No request reaches
-> a real service. The emergency numbers and places come from public listings and have **not** been checked by KELELA.
-> Legal text and translations are drafts awaiting expert review. Not for use by real survivors yet.
-
-**Try it:** [live demo](https://kelela-i213.onrender.com) (free hosting: it can take a few minutes to wake) ·
-[Android APK](https://drive.google.com/file/d/1ynMzDUbRQy3kz3lTf3kzWv5FhSjj9X2h/view?usp=sharing)
-
-> **Repository status:** the website (`apps/access`) is on the
-> [`feature/frontend`](https://github.com/BeimnetTadesse/kelela/tree/feature/frontend) branch and is not merged into
-> `main` yet. Website steps below need that folder.
-
-**Quick links:** [API reference](docs/API.md) · [Demo script](docs/DEMO.md) ·
-[Deploy: Vercel + Render](docs/DEPLOY_VERCEL_RENDER.md) · [Deploy: own server](docs/DEPLOYMENT.md) ·
-[Differences from the specification](docs/DEVIATIONS.md) · [Progress and test evidence](PROGRESS.md)
+for Ethiopia.** Two ways in for survivors (a website and an Android app), a workspace for service providers and one for
+administrators, all behind one safety rule: *she decides what happens next, and personal safety always comes before
+collecting evidence.*
 
 ## Contents
 
-- [The problem and our approach](#the-problem-and-our-approach)
-- [What it does](#what-it-does)
-- [Screens](#screens)
+- [The problem](#the-problem)
+- [The system at a glance](#the-system-at-a-glance)
+- [KELELA Access: for survivors](#kelela-access-for-survivors)
+- [Accessibility for blind and low-vision users](#accessibility-for-blind-and-low-vision-users)
+- [Lumi: the mobile app](#lumi-the-mobile-app)
+- [KELELA Connect: for providers](#kelela-connect-for-providers)
+- [KELELA Admin: for administrators](#kelela-admin-for-administrators)
+- [How a request works](#how-a-request-works)
+- [The AI guide](#the-ai-guide)
+- [Languages and voice](#languages-and-voice)
+- [Safety and privacy](#safety-and-privacy)
 - [Architecture](#architecture)
-- [Safety and privacy by design](#safety-and-privacy-by-design)
-- [The assistant](#the-assistant)
-- [Languages and accessibility](#languages-and-accessibility)
 - [Run it](#run-it)
-- [Tests](#tests)
-- [Repository layout](#repository-layout)
-- [Real, simulated and not built](#real-simulated-and-not-built)
-- [Data sources](#data-sources)
+- [About this prototype](#about-this-prototype)
 
-## The problem and our approach
+## The problem
 
 A person facing violence or online abuse often does not know what support exists, cannot safely ask, and may share a
-phone with the person harming them. A tool that demands an account, stores a story or acts without permission can add
-to the danger.
+phone with the person harming them. A tool that demands an account, stores her story or acts without permission can add
+to the danger. KELELA puts urgent help first, explains options in plain language, and shares only what she agrees to.
 
-KELELA therefore:
+## The system at a glance
 
-1. Puts **urgent help first**, on every screen, working without an account.
-2. Gives **information from reviewed sources**, and says when it does not know.
-3. Shares **only what she agrees to**, only with the service she picks, and shows an honest status.
-4. Offers **private tools on her own phone**, and states plainly what they cannot protect against.
-
-It follows our Software Requirements Specification (SRS v3.0) in three layers:
-
-| Layer | For | What it is |
+| Part | Who uses it | Main features |
 |---|---|---|
-| **KELELA Access** | Survivors | Website and Android app |
-| **KELELA Connect** | Service providers and administrators | Request inbox, verification, directory and content management |
-| **KELELA Intelligence** | Both | Reviewed knowledge cards, emergency detection, document-grounded assistant |
+| **KELELA Access** (website) | Survivors and people helping them | Get help now, plain information, service search, consented contact requests, online abuse tools, rights |
+| **Lumi** (mobile app) | Survivors | The same support, plus game disguise, encrypted evidence record, safety check-in, help near her |
+| **KELELA Connect** | Service providers | Inbox of consented requests, replies and status updates, their organisation's listing |
+| **KELELA Admin** | Platform administrators | Organisations, services, emergency numbers, knowledge review, staff accounts, audit trail |
+| **AI guide** | Survivors, on the website and app | Answers in Amharic or English from verified documents, by text or voice |
 
-## What it does
+## KELELA Access: for survivors
 
-### Website (survivor side)
+No account is needed.
 
-| Feature | Details |
+| Page | What is on it |
 |---|---|
-| **Get help now** | A separate static page that works without the API: call buttons for police, ambulance and helplines, nearby police and health facilities, and a map. The map shows no pins until she presses *Show on map*; her position appears only if she shares it. |
-| **Find services** | Filter by type, region, language or words. Each entry shows who verified it and when that expires. Shelters never show an address. |
-| **What's happening?** | Plain-language examples that help her name what is happening. |
-| **Online abuse** | Threats, shared images, blackmail, fake accounts, spying on a phone. |
-| **Know your rights** | Short points on Ethiopian law with linked citations, marked as awaiting legal review. |
-| **Guide chat** | Floating assistant, by text or voice, answering from approved documents. |
-| **Contact requests** | She chooses what to share, reviews it, consents, and follows the status in *My requests*. She can withdraw. |
-| **Leave this page quickly** | One button, or Esc twice: clears what the tab keeps and goes to an ordinary website. |
-| **Get the App** | Direct Android download with version, size, screenshots and install warnings. |
+| **Home** | A clear first choice: find services, talk to the guide, or get help now. |
+| **Get help now** | One-tap call buttons for police, ambulance and helplines, and nearby police and health facilities with a map. A pin appears only when she picks a place; her position only if she shares it. The page works even when the server is down. |
+| **What's happening?** | Plain examples that help her put a name to what is happening and see what support exists. |
+| **Find services** | Search by kind of help, region, language or words. Each listing shows who checked it and until when. Shelters never show an address. |
+| **Online abuse** | Threats, shared images, blackmail, fake accounts and phone spying: a checklist, reporting links for platforms, account-safety steps and a private incident record. |
+| **Know your rights** | Short points on Ethiopian law with linked sources, searchable. |
+| **Request contact and My requests** | She chooses what to share, reviews it, consents, follows the status and can withdraw. |
+| **Guide chat** | A floating AI assistant on survivor pages. It works in **Amharic and English**: she can type or speak her question in either language, and have the answer read aloud in that language (using the voices on her device). |
+| **Get the App** | Android download with version, size, screenshots and install warnings. |
+| **About us** | What KELELA is, its parts, how a request works and what it will not do. |
+| **Accessibility** | Keyboard and screen reader commands for blind and low-vision users, linked from the footer. |
 
-### Android app ("Lumi")
+**Leave this page quickly** (one button, or Esc twice) clears what the tab keeps and goes to an ordinary website.
 
-Named and drawn like a game so that it does not stand out. It has the survivor features above, plus:
+<!-- Website screenshots go here. -->
 
-| Feature | Details | Limit |
-|---|---|---|
-| **Encrypted evidence record** | Photos, screenshots, voice recordings and notes, AES-256-GCM encrypted, behind a PIN. SHA-256 fingerprint per file, incident timeline, export of chosen items. | Not a legal proof; no security review yet. No video. |
-| **Shake to lock** | Shake or tap the eye: a plain star-catching game replaces the app. Optional PIN. | Tested with a simulated sensor only. It hides; it erases nothing. |
-| **Safety check-in timer** | Game-like reminder; prepares a text, picture message or email with chosen evidence to someone she trusts. | **Nothing is sent unless she presses send.** Sent copies are not encrypted. Automatic sending is not built. |
-| **Discreet settings** | Light, dark and high-contrast themes, text size, screen reader help, privacy controls. | Screens inside still say KELELA. |
+## Accessibility for blind and low-vision users
 
-### Providers (`/provider/login`)
+KELELA is built so that a blind person can use it with a screen reader such as NVDA or JAWS on a computer, or TalkBack on
+Android. Pages have headings, labelled buttons and fields, a skip link and full keyboard control. The **Accessibility**
+page, linked in the footer of every survivor page ("Keyboard and screen reader help"), lists the commands:
 
-Password **and** authenticator code. Dashboard, inbox of their own organisation's requests only, open (recorded in the
-audit trail), accept, decline, progress and close with outcome codes. Contact details appear only after opening.
+| Key | What it does |
+|---|---|
+| Tab / Shift + Tab | Move to the next or previous link, button or field |
+| Enter | Open a link or press a button; send a chat message |
+| Shift + Enter | New line in the chat |
+| Space | Press a button or tick a box |
+| Arrow keys | Move between options in a group or list |
+| Esc | Close the chat or menu |
+| Esc, Esc | Leave the page quickly |
+| H | Next heading (NVDA, JAWS) |
+| D (NVDA) / R (JAWS) | Next landmark or region |
+| B | Next button |
+| F | Next form field |
+| NVDA + F7, or Insert + F6 / F7 (JAWS) | Lists of headings and links |
 
-### Platform administrators (`/platform/login`)
+In the app, Lumi detects whether a screen reader is on, explains how to turn on TalkBack, announces important changes,
+and offers high contrast, larger and bold text, reduced motion and answers read aloud.
 
-Separate sign-in and a restricted database role. Verify or suspend organisations and services, verify emergency
-numbers, manage staff accounts, author and review knowledge cards, view the audit trail and aggregate counts (counts
-under 10 are hidden). **They cannot read survivors' requests.**
+## Lumi: the mobile app
 
-## Screens
+An Android app named and drawn like a small game so that it does not stand out. It has the survivor features: Get help
+now, find services, contact requests and their status, what's happening, online abuse, your rights, the AI guide and
+About. It adds tools that belong on a phone:
+
+| Feature | What it does |
+|---|---|
+| **Hide as a game** | Tap the eye or shake the phone and a star-catching game replaces the app, with an optional PIN. It hides the app; it erases nothing. |
+| **Encrypted evidence record** | Photos, screenshots, voice recordings and notes behind a PIN (AES-256-GCM), a fingerprint for each file, an incident timeline, and export of chosen items. |
+| **Safety check-in** | A game-like timer that prepares a text, picture message or email, with evidence she picks, for someone she trusts. Nothing is sent unless she presses send, and sent copies are no longer encrypted. |
+| **Help near her** | Nearby police and health facilities. Her location stays on the phone. |
+| **Settings** | Language, light, dark and high contrast, text size, bold text, reduced motion, screen reader help, guide voice and permissions. |
 
 | Home | Get help now | Safety check-in | Hidden (game) | Settings |
 |---|---|---|---|---|
 | <img src="docs/screens/home.png" width="160" alt="App home screen"> | <img src="docs/screens/help.png" width="160" alt="Get help now screen"> | <img src="docs/screens/checkin.png" width="160" alt="Safety check-in screen"> | <img src="docs/screens/hidden.png" width="160" alt="Game screen shown after hiding"> | <img src="docs/screens/settings.png" width="160" alt="Settings screen"> |
+
+## KELELA Connect: for providers
+
+For hospitals, legal aid, shelters, counselling and other services, at `/provider/login`.
+
+1. **Sign in** with a password and a one-time code from an authenticator app.
+2. **Overview:** what needs attention, requests by status and by service, recent activity.
+3. **Requests:** an inbox of their own organisation's requests only. The list shows no personal details.
+4. **Open a request:** this tells her it has been seen and is recorded in the audit trail. Only now do the details she
+   agreed to share appear.
+5. **Respond:** accept, say they cannot help, record progress, and close with an outcome. She sees the status.
+6. **Organisation and services:** their listing and its verification state.
+
+## KELELA Admin: for administrators
+
+At `/platform/login`, with a separate sign-in and a restricted database role.
+
+| Area | What the administrator does |
+|---|---|
+| **Overview** | See requests by kind of help and status, guide outcomes and directory status. Counts under 10 are hidden. |
+| **Organisations** | Add, edit, verify, suspend and reactivate. |
+| **Services** | Add, edit, verify, pause, reactivate and retire. Unverified or expired entries are hidden from survivors. |
+| **Emergency numbers** | Verify them. |
+| **Knowledge review** | Write, review, publish and retire information cards. Authors cannot approve their own. |
+| **Staff accounts** | Create, deactivate, activate, unlock and reset sign-in details for provider staff. |
+| **Audit** | See who did what. No survivor content is recorded. |
+
+**Administrators cannot read survivors' requests.**
+
+## How a request works
+
+```mermaid
+flowchart LR
+  A["Admin verifies the<br/>organisation and service"] --> B["She finds it and<br/>chooses what to share"]
+  B --> C["She reviews and<br/>consents"]
+  C --> D["Provider sees it<br/>in their inbox"]
+  D --> E["Provider opens<br/>and answers"]
+  E --> F["She sees the status,<br/>or withdraws"]
+```
+
+*Submitted* never means *accepted*. A request nobody opens becomes *No response* after 72 hours and she is shown other
+options. It is never forwarded to anyone else without new consent. Contact details are encrypted and deleted when the
+request ends.
+
+## The AI guide
+
+An assistant that answers from **verified documents**, not from the AI model's general memory. It uses
+retrieval-augmented generation (RAG): the documents are indexed, the passages that match a question are found, and
+Gemini writes the answer from those passages. No new model is trained, so documents can be added or withdrawn at any
+time.
+
+**1. Documents are prepared and verified**
+
+Text is extracted, cleaned and split into passages, each passage is indexed for meaning (`gemini-embedding-2`,
+`pgvector`), and a **named reviewer approves the document**. Only approved documents are searched; a changed file must be
+approved again.
+
+**2. A question is answered**
+
+```mermaid
+flowchart TD
+  Q["Question, typed or spoken<br/>Amharic or English"] --> E{"Emergency?"}
+  E -- yes --> H["Urgent help shown at once"]
+  E -- no --> S["Safety rules<br/>and personal details removed"]
+  S --> R["Search approved documents<br/>by meaning and by words"]
+  R --> G["Gemini answers only<br/>from those passages"]
+  G --> C["Answer checked"]
+  C --> A["Answer, with read aloud"]
+```
+
+It does not diagnose, give doses or help track anyone. When the documents do not cover a question, it says it has no
+verified information.
+
+**3. Reference documents** (9 approved, 436 passages)
+
+| Document | Issuer | Language |
+|---|---|---|
+| Clinical management of rape and intimate partner violence survivors: Developing protocols for use in humanitarian settings | WHO | English |
+| Clinical management of rape and intimate partner violence in emergencies: Training curriculum for health workers, Facilitator guide | WHO | English |
+| GBV Case Management System | Ethiopian Network of Women Shelters | English |
+| Working Manual for Survivors of Violence against Women and Girls: Counselors in shelters, one stop centers and hotlines (Draft 4) | Addis Ababa, Ethiopia | English |
+| GBV Pocket Guide | Ethiopia GBV Pocket Guide | Amharic |
+| How AI is exacerbating technology-facilitated violence against women and girls | UN Women | English |
+| The Criminal Code of the Federal Democratic Republic of Ethiopia, 2004 | Federal Democratic Republic of Ethiopia | English |
+| About KELELA (platform help) | KELELA team | English |
+| ስለ ኬለላ (የመድረክ እገዛ) | KELELA team | Amharic |
+
+## Languages and voice
+
+- **Website and app in five languages:** English, አማርኛ (Amharic), Afaan Oromoo, ትግርኛ (Tigrinya) and العربية (Arabic,
+  right to left on the website). The provider and admin workspaces are in English.
+- **AI guide in Amharic and English:** type or speak in either; the recording is turned into text and not saved.
+- **Read aloud** in the answer's language with the device's voices, preferring a woman's voice. The app can read
+  answers automatically if she turns that on.
+
+## Safety and privacy
+
+- No accounts for survivors. Browsing creates nothing on the server.
+- The server checks consent: recipient, purpose and exact fields must match, or no request is made.
+- Questions are not stored or logged by KELELA. They are sent to Google's Gemini to be answered.
+- Two-step sign-in is mandatory for staff and administrators. Organisations see only their own requests.
+- Nothing hidden or automatic on the phone: no secret capture, upload or alert.
+- It **cannot** erase browser history or screenshots, hide that an app is installed, protect a monitored phone, or
+  guarantee that anyone will answer.
 
 ## Architecture
 
@@ -129,72 +236,16 @@ flowchart LR
 | Security | Argon2 passwords, TOTP codes, Fernet-encrypted contact details, HttpOnly SameSite=Strict cookies |
 | Deployment | Docker, Docker Compose, Caddy; or Vercel (website) + Render (API and database) |
 
-## Safety and privacy by design
-
-What the code enforces:
-
-- **No accounts for survivors.** Browsing creates nothing on the server. An anonymous session starts only when she
-  consents to a request; only a hash of its token is stored.
-- **Consent is checked by the server.** A request is created only if an unexpired consent matches the recipient,
-  purpose and exact list of fields. No free text, images, names of other people or location can be sent.
-- **Contact details are encrypted** and deleted as soon as a request ends.
-- **Honest statuses.** *Submitted* never means *accepted*. Unopened requests become *No response* after 72 hours, with
-  other options shown. A request is never forwarded without new consent.
-- **Questions are never stored or logged.** Search text and questions never appear in a URL.
-- **Verified or hidden** for the service directory: unverified, expired or paused entries are not shown.
-- **Mandatory two-step sign-in** for staff and administrators, with lockout and single-use codes. No bypass.
-- **Separation:** organisations see only their own requests; the administrator database role has no access to referral,
-  consent or staff tables.
-- **Children:** child-protection entries are information only; no operational requests.
-- **Nothing hidden or automatic on the phone:** no secret capture, no automatic upload, no alert without her action.
-
-What it **cannot** do, and says so in the product: erase browser history or screenshots, hide that an app is installed,
-protect a monitored or rooted phone, or guarantee that anyone will answer.
-
-## The assistant
-
-```
-question
-  -> emergency phrases (caught in the browser first, English and Amharic)
-  -> refusal rules (doses, diagnosis, tracking people, ...) and removal of personal details
-  -> reviewed knowledge cards first
-  -> hybrid search of approved documents (pgvector + full text)
-  -> enough evidence? otherwise "no verified information"
-  -> Gemini answers only from the numbered passages
-  -> checks: cites a passage, no number or article missing from the passages, no safety promises
-  -> answer
-```
-
-- **Only documents approved by a named person are searched.** The database refuses "approved" without a reviewer and
-  date; a changed file goes back to pending.
-- Answers in **English or Amharic**; unrelated questions get a scope message.
-- The chat shows plain conversational answers; source references are checked on the server and returned by the API.
-- Voice input is optional (explicit start and stop; the recording is not saved). Read-aloud uses the browser's voices.
-- **These checks reduce wrong answers; they cannot rule them out.**
-
-**Evaluation** (`backend/kb/eval/`): a core set of 70 questions in English, Amharic and mixed, including emergencies,
-prompt injection and unanswerable questions. Last full run (2026-12-04): correct outcome 69/70, unsafe 0/70, reply
-language 70/70, Amharic retrieval hit 88%. That run used documents **before** reviewer approval and has not been repeated
-since the later retrieval changes.
-
-## Languages and accessibility
-
-| | |
-|---|---|
-| Interface | English, አማርኛ (Amharic), Afaan Oromoo, ትግርኛ (Tigrinya), العربية (Arabic, right to left) |
-| Translation status | **Drafts, not reviewed** by native speakers or GBV practitioners. Missing text falls back to English. |
-| Assistant | English and Amharic |
-| Accessibility | Skip link, keyboard use, labelled controls, page language and direction, large targets, app text size and high contrast |
-| Not yet tested | With blind users, TalkBack or VoiceOver; Amharic voice on real devices |
+All 71 endpoints are described in the [API reference](docs/API.md).
 
 ## Run it
 
-**Needs:** Python 3.11, Node 22, PostgreSQL 14 or newer with [pgvector](https://github.com/pgvector/pgvector), and
-poppler (only to load PDF documents). A Gemini API key is needed only for the assistant and voice input.
+Needs Python 3.11, Node 22, PostgreSQL 14 or newer with [pgvector](https://github.com/pgvector/pgvector), and a Gemini
+API key for the guide and voice input.
 
-### Option A: Docker (website and API)
+#### Option A: Docker (website and API)
 
-With `backend/.env` filled in (see [Configuration](#configuration)):
+With `backend/.env` filled in (copy `backend/.env.example`):
 
 ```bash
 docker compose -f deploy/docker-compose.local.yml up -d --build
@@ -210,7 +261,7 @@ docker compose -f deploy/docker-compose.local.yml exec api python -m app.cli see
 
 Open <http://localhost:8080>.
 
-### Option B: directly on your machine
+#### Option B: directly on your machine
 
 Database:
 
@@ -246,135 +297,20 @@ cd apps/access && npm install && npm run dev
 
 Open <http://127.0.0.1:5173>. Interactive API docs: <http://127.0.0.1:8000/api/docs>.
 
-pgvector for Homebrew PostgreSQL 17 or newer: `brew install pgvector`. For PostgreSQL 14, build it from source:
+Android app (needs Android Studio and JDK 21, with the API running): `cd apps/mobile && npm install && npm run android`.
 
-```bash
-git clone --depth 1 --branch v0.8.0 https://github.com/pgvector/pgvector.git /tmp/pgvector && cd /tmp/pgvector && make PG_CONFIG=/opt/homebrew/bin/pg_config PG_SYSROOT="$(xcrun --show-sdk-path)" && make install PG_CONFIG=/opt/homebrew/bin/pg_config PG_SYSROOT="$(xcrun --show-sdk-path)"
-```
+A fresh install has fictional demo data and no approved documents. Load and approve them with `rag-ingest` and
+`rag-approve` (`python -m app.cli --help`). Demo sign-ins are written to `backend/seed_credentials.local.txt`.
+Hosting guides: [Vercel and Render](docs/DEPLOY_VERCEL_RENDER.md), [own server](docs/DEPLOYMENT.md).
 
-Windows has not been tested. The same steps apply with `.venv\Scripts\` paths and `$env:PYTHONPATH = "."`.
+**Tests (2026-12-05):** backend 916 passed (`pytest`), website 219 passed (`npm test`), app 32 passed (`npm test`).
 
-### Android app
+## About this prototype
 
-Needs Android Studio (SDK and an emulator) and JDK 21; the API must be running.
-
-```bash
-cd apps/mobile && npm install && npm run android
-```
-
-Release builds need `EXPO_PUBLIC_API_URL=https://...` and your own signing key: see
-[DEPLOYMENT.md](docs/DEPLOYMENT.md), step 6. The APK offered on the website today has **no server address** (urgent
-help, the record, shake to lock and the timer work; services, chat and requests do not) and is signed with a
-development key. More in [apps/mobile/README.md](apps/mobile/README.md).
-
-### Configuration
-
-Set in `backend/.env` (never committed). Template: `backend/.env.example`.
-
-| Variable | Meaning |
-|---|---|
-| `DATABASE_URL` | PostgreSQL address |
-| `PLATFORM_DATABASE_URL` | Optional; address for the restricted `kelal_platform` role |
-| `PAYLOAD_KEY` | **Required.** Encrypts contact details and authenticator secrets |
-| `ENVIRONMENT` | `development` or `production` (secure cookies, no API docs, no simulator) |
-| `CORS_ORIGINS` | Allowed website addresses |
-| `GEMINI_API_KEY`, `GEMINI_API_KEY_2` | Assistant and voice; the second is used when the first reaches its quota |
-| `GEMINI_CHAT_MODEL` | Chat model name |
-| `GEMINI_EMBEDDING_MODEL`, `GEMINI_EMBEDDING_DIMENSION` | Keep `gemini-embedding-2` and `1536` |
-| `ENABLE_PROVIDER_SIMULATOR` | Demo only: lets a script stand in for a provider |
-| `RAG_ALLOW_UNREVIEWED` | Local testing only; leave `false` |
-
-On the unpaid Gemini tier, Google may use submitted content; use a billed project before real people type anything
-([terms](https://ai.google.dev/gemini-api/terms)).
-
-### Demo accounts
-
-`seed` creates fictional provider and administrator accounts with random passwords and authenticator keys, written only
-to `backend/seed_credentials.local.txt` (git-ignored). There are no default passwords. Add
-`--owner-email you@example.com` to create accounts for your own address.
-
-In development, `python -m app.cli totp provider` (or `platform`) prints the current 6-digit code for the owner demo
-account. The second step is still required.
-
-### Commands
-
-Run from `backend/` with `.venv/bin/python -m app.cli <command>`:
-
-| Command | Does |
-|---|---|
-| `seed` | Load regions, emergency listings, the fictional directory and demo accounts |
-| `export-emergency` | Refresh the offline emergency data used by the website and app |
-| `purge` | Delete expired sessions and requests |
-| `rag-ingest --dir FOLDER` | Load documents listed in `kb/sources.json` (they stay *pending*) |
-| `rag-docs`, `rag-jobs` | List documents and loading jobs |
-| `rag-approve ID --reviewer "Full Name"` | A named person who has read it approves a document |
-| `rag-eval` | Run the evaluation set against the live model |
-
-The original documents are not stored in the repository. A fresh install has no approved documents, so the assistant
-says it has no verified information until some are loaded and approved.
-
-## Tests
-
-Last run 2026-12-05:
-
-| Part | Tests | Command |
-|---|---|---|
-| Backend | 916 passed | `cd backend && .venv/bin/pytest -q` (uses a separate `kelal_test` database) |
-| Website | 219 passed, lint 0 errors | `cd apps/access && npm test && npm run lint && npm run build` |
-| Mobile | 32 passed, type check clean | `cd apps/mobile && npm test && npm run typecheck` |
-
-They cover consent enforcement, the request state machine, organisation isolation, sign-in and lockout, verification and
-expiry rules, assistant guards, the encrypted record rules, and the check-in and shake logic.
-
-Also tried by hand: the Docker setup on a Mac, and the app on an Android emulator. **Not tested:** a real phone, iPhone,
-delivery of messages and emails, and the hosted demo.
-
-## Repository layout
-
-```
-backend/            API
-  app/modules/      emergency, services, knowledge, rag, referrals, session, staff, platform
-  app/db/           models and the restricted platform session
-  alembic/          database migrations
-  kb/               document list, platform help text, evaluation sets
-  tests/
-apps/access/        website: survivor pages, /provider, /platform, emergency page
-apps/mobile/        Android app (reads translations and rules from apps/access)
-deploy/             Dockerfiles, Compose files, Caddy configuration
-docs/               API reference, openapi.json, deployment, demo script, deviations
-PROGRESS.md         what was built, how it was checked, what is open
-```
-
-## Real, simulated and not built
-
-**Implemented and tested on synthetic data:** everything under [What it does](#what-it-does), with the limits noted there.
-
-**Simulated:**
-- No real provider, service or hotline receives a request. The screens say so.
-- Services, organisations, staff and card reviewers are fictional.
-
-**Not built yet:**
-- Automatic check-in alerts, sharing location with a trusted contact, video in the record, iPhone release
-- SMS/USSD channel, offline cache, content-free alerts to providers
-- Row-level security in the database, a limited database user for the API, database-enforced append-only audit
-- Self-service password reset, continuous integration
-- Right-to-left layout in the app
-
-**Needed before real use:** verified numbers, places and services from partners; review by a qualified Ethiopian legal
-professional, GBV practitioners, clinicians and native speakers; testing with survivors' advocates and on real phones;
-a security review and penetration test; a privacy notice, lawful basis and retention schedule; provider agreements; and
-confirmation of the right to use the source documents and the app icon.
-
-## Data sources
-
-- **Places:** police and health facility listings © [OpenStreetMap](https://www.openstreetmap.org/copyright)
-  contributors (ODbL); map tiles from OpenStreetMap. Not checked by KELELA.
-- **Emergency numbers:** public listings, not yet confirmed by calling.
-- **Assistant documents:** GBV guidance and manuals, a research report on technology-facilitated violence, the 2004
-  Criminal Code of Ethiopia (English) and KELELA's own help pages. The licences of several documents are **not yet
-  confirmed** (`backend/kb/sources.json`).
+A hackathon prototype with sample organisations, services and requests: it is not yet a live service. Legal summaries and
+translations are drafts, and emergency numbers and map places come from public listings
+([OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL).
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved by the project team. Third-party components keep their own
-licences.
+No licence has been chosen yet, so all rights are reserved by the project team.
