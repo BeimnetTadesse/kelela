@@ -12,3 +12,8 @@ backend/dev_mail.local.txt
 !apps/access/public/downloads/lumi.apk
 *.keystore
 *.jks
+
+# Local notes and evaluation output
+PROGRESS.md
+backend/kb/eval/rag_rows*.jsonl
+backend/kb/eval/rag_results*.json
