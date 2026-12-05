@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 
 /**
  * After moving to another page, put focus on its main heading, as a normal page load would. Screen readers
- * then say where the person is, and the keyboard starts at the new content. (The tab title stays neutral on
- * purpose, so the heading is what announces the page.) Not on first load.
+ * then say where the person is, and the keyboard starts at the new content. (The tab title is the same on
+ * every page, so the heading is what announces the page.) Not on first load.
  */
 export function useRouteFocus(skip: string[] = []) {
   const { pathname } = useLocation()
