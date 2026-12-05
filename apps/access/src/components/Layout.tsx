@@ -9,6 +9,9 @@ import LanguageSelect from './LanguageSelect'
 import { useT } from '../i18n/LanguageContext'
 import { installEscapeExit, quickExit } from '../lib/quickExit'
 
+// Looks like the "Ask the guide" button, but smaller.
+const workspaceButton = 'inline-flex min-h-11 items-center rounded-full border-2 border-white/80 bg-teal-700 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+
 export default function Layout() {
   const { t, lang } = useT()
   useRouteFocus(['/guide']) // /guide opens the chat, which takes focus itself
@@ -70,11 +73,11 @@ export default function Layout() {
             <Logo product="Access" tone="light" />
             <p className="mt-3 text-sm text-teal-200">{t.quickExitHint}.</p>
             <Link to="/accessibility" className="inline-flex min-h-11 items-center text-sm text-white underline">{A11Y[lang].help}</Link>
-            <nav aria-label="KELELA workspaces" lang="en" dir="ltr" className="flex flex-wrap gap-x-4">
-              <Link to="/provider/login" className="inline-flex min-h-11 items-center text-sm text-white underline">KELELA Providers</Link>
-              <Link to="/platform/login" className="inline-flex min-h-11 items-center text-sm text-white underline">KELELA Admin</Link>
+            <nav aria-label="KELELA workspaces" lang="en" dir="ltr" className="mt-2 flex flex-wrap gap-2">
+              <Link to="/provider/login" className={workspaceButton}>KELELA Providers</Link>
+              <Link to="/platform/login" className={workspaceButton}>KELELA Admin</Link>
               {import.meta.env?.VITE_API_DOCS === 'true' && (
-                <a href="/api/docs" className="inline-flex min-h-11 items-center text-sm text-white underline">API documentation</a>
+                <a href="/api/docs" className={workspaceButton}>API documentation</a>
               )}
             </nav>
           </div>

@@ -5,8 +5,22 @@ for Ethiopia.** Two ways in for survivors (a website and an Android app), a work
 administrators, all behind one safety rule: *she decides what happens next, and personal safety always comes before
 collecting evidence.*
 
+## Try it live
+
+| For | Link |
+|---|---|
+| **Survivors** (website) | <https://kelela-i213.onrender.com/> |
+| **Service providers** (sign-in) | <https://kelela-i213.onrender.com/provider/login> |
+| **Administrators** (sign-in) | <https://kelela-i213.onrender.com/platform/login> |
+| **API documentation** | <https://kelela-i213.onrender.com/api/docs> |
+
+The survivor website needs no account. The provider and admin pages need an account and a one-time code. The footer of
+the website has buttons to these pages. The first visit after a quiet period can take about a minute while the server
+wakes. This is a prototype with sample information.
+
 ## Contents
 
+- [Try it live](#try-it-live)
 - [The problem](#the-problem)
 - [The system at a glance](#the-system-at-a-glance)
 - [KELELA Access: for survivors](#kelela-access-for-survivors)
@@ -14,6 +28,7 @@ collecting evidence.*
 - [Lumi: the mobile app](#lumi-the-mobile-app)
 - [KELELA Providers: for service organisations](#kelela-providers-for-service-organisations)
 - [KELELA Admin: for administrators](#kelela-admin-for-administrators)
+- [Signing in: the 6-digit code](#signing-in-the-6-digit-code)
 - [How a request works](#how-a-request-works)
 - [The AI guide](#the-ai-guide)
 - [Languages and voice](#languages-and-voice)
@@ -58,7 +73,7 @@ No account is needed.
 
 **Leave this page quickly** (one button, or Esc twice) clears what the tab keeps and goes to an ordinary website.
 
-<!-- Website screenshots go here. -->
+<img src="docs/screens/website-home.png" width="860" alt="KELELA Access home page, with Get help now, Leave this page quickly, Find services and the guide">
 
 ## Accessibility for blind and low-vision users
 
@@ -86,33 +101,88 @@ and offers high contrast, larger and bold text, reduced motion and answers read 
 
 ## Lumi: the mobile app
 
-An Android app named and drawn like a small game so that it does not stand out. It has the survivor features: Get help
-now, find services, contact requests and their status, what's happening, online abuse, your rights, the AI guide and
-About. It adds tools that belong on a phone:
-
-| Feature | What it does |
-|---|---|
-| **Hide as a game** | Tap the eye or shake the phone and a star-catching game replaces the app, with an optional PIN. It hides the app; it erases nothing. |
-| **Encrypted evidence record** | Photos, screenshots, voice recordings and notes behind a PIN (AES-256-GCM), a fingerprint for each file, an incident timeline, and export of chosen items. |
-| **Safety check-in** | A game-like timer that prepares a text, picture message or email, with evidence she picks, for someone she trusts. Nothing is sent unless she presses send, and sent copies are no longer encrypted. |
-| **Help near her** | Nearby police and health facilities. Her location stays on the phone. |
-| **Settings** | Language, light, dark and high contrast, text size, bold text, reduced motion, screen reader help, guide voice and permissions. |
+An Android app named and drawn like a small game so that it does not stand out. No account is needed.
 
 | Home | Get help now | Safety check-in | Hidden (game) | Settings |
 |---|---|---|---|---|
 | <img src="docs/screens/home.png" width="160" alt="App home screen"> | <img src="docs/screens/help.png" width="160" alt="Get help now screen"> | <img src="docs/screens/checkin.png" width="160" alt="Safety check-in screen"> | <img src="docs/screens/hidden.png" width="160" alt="Game screen shown after hiding"> | <img src="docs/screens/settings.png" width="160" alt="Settings screen"> |
 
+### Pages in the app
+
+| Page | What she can do there |
+|---|---|
+| **Home** (tab) | Go to services, the guide, what's happening, online abuse, her rights or the locked record. A running check-in shows at the top. |
+| **Services** (tab) | Search for support, open a listing, ask for contact and follow the request. |
+| **Record** (tab) | The encrypted evidence record. |
+| **More** (tab) | My requests (once she has made one), Safety check-in, Settings, and the information pages. |
+| **Get help now** | Call police, an ambulance or a helpline with one tap, and find places near her. |
+| **Guide** | Type or speak a question and hear the answer read aloud. |
+| **What's happening, Online abuse, Your rights, About** | The same plain information as the website. |
+| **Settings** | Language, light, dark and high contrast, text size, bold text, reduced motion, screen reader help, guide voice, permissions, hide now and shake to lock. |
+
+### Hide the app: shake or tap
+
+| | |
+|---|---|
+| **Eye button** | At the top of every screen. One tap shows a star-catching game with no words about help or safety. |
+| **Shake to lock** | Turned on under Settings. A firm shake, back and forth twice, shows the game at once. Three levels of sensitivity. Walking, a bumpy ride or one knock are not enough. It works only while the app is open, and movement readings are not stored or sent. |
+| **Coming back** | Press and hold the picture at the top of the game. With the optional 6-digit PIN, the PIN is asked, and wrong tries slow down. |
+| **Leave this page quickly** | Locks and clears the app, opens an ordinary website and closes. |
+
+Hiding erases nothing: it cannot remove browser history, notifications, screenshots or other traces.
+
+### Safety check-in
+
+A timer for a moment that may not be safe, such as meeting someone. If she does not end it in time, the app reminds her
+and has her message ready.
+
+1. **Set the time:** 5, 15, 30 or 60 minutes, or her own (up to 24 hours).
+2. **Choose someone she trusts:** their phone number, an optional name and the message, which is already filled in.
+3. **Add her location (optional):** a map link of where she is at the moment she sends. She is not tracked.
+4. **Attach evidence (optional):** after her record PIN, she picks photos, screenshots or recordings from the locked
+   record, and may add an email address.
+5. **Choose disguised reminder words** such as "Your stars are waiting", so a notification means something only to her.
+6. **Preview and start.** She is reminded five minutes before and when time is up.
+7. **When time is up** she can end the timer ("I am safe"), add 15 minutes, or send:
+
+| What she sends | How |
+|---|---|
+| The text alert | Her messaging app opens with the words filled in |
+| One evidence file | A picture message, one file at a time |
+| All chosen files | One email with the files attached |
+
+**She presses send herself. Lumi sends nothing automatically**, so if she cannot reach her phone, nobody is told.
+Automatic sending is shown in the app as "Not available yet". Sent copies are no longer encrypted and stay with the
+person who receives them. The reminder may be late, or missing if the phone is off.
+
+### Encrypted evidence record
+
+- Screenshots, photos, voice recordings and written notes behind a 6-digit PIN, encrypted with AES-256-GCM and kept only
+  on the phone.
+- A fingerprint (SHA-256) for each file, and an incident timeline.
+- Screenshots of the record are blocked, and it locks again when she leaves it.
+- She can export the items she chooses. Exported copies are not locked.
+- If the PIN is forgotten the record cannot be recovered. Courts or police may not accept it.
+
+### Help near her
+
+Nearby police and health facilities, sorted on the phone. Her location is asked only when she taps, and is not sent.
+
 ## KELELA Providers: for service organisations
 
 For hospitals, legal aid, shelters, counselling and other services, at `/provider/login`.
 
-1. **Sign in** with a password and a one-time code, sent by email or taken from an authenticator app.
+1. **Sign in** with a password and then a 6-digit code (see [Signing in](#signing-in-the-6-digit-code)).
 2. **Overview:** what needs attention, requests by status and by service, recent activity.
 3. **Requests:** an inbox of their own organisation's requests only. The list shows no personal details.
 4. **Open a request:** this tells her it has been seen and is recorded in the audit trail. Only now do the details she
    agreed to share appear.
 5. **Respond:** accept, say they cannot help, record progress, and close with an outcome. She sees the status.
 6. **Organisation and services:** their listing and its verification state.
+
+| Sign-in | Overview |
+|---|---|
+| <img src="docs/screens/provider-signin.png" width="420" alt="Provider sign-in page asking for email and password"> | <img src="docs/screens/provider-overview.png" width="420" alt="Provider overview with request counts by status"> |
 
 ## KELELA Admin: for administrators
 
@@ -129,6 +199,21 @@ At `/platform/login`, with a separate sign-in and a restricted database role.
 | **Audit** | See who did what. No survivor content is recorded. |
 
 **Administrators cannot read survivors' requests.**
+
+| Sign-in | Organisations |
+|---|---|
+| <img src="docs/screens/admin-signin.png" width="420" alt="Admin sign-in page asking for email and password"> | <img src="docs/screens/admin-organisations.png" width="420" alt="Admin organisations page with verification"> |
+
+## Signing in: the 6-digit code
+
+Providers and administrators sign in in two steps.
+
+1. Enter the email address and password.
+2. Enter a **6-digit one-time code**. KELELA sends it to that email address through [Resend](https://resend.com).
+
+The code works once and expires after 10 minutes. A new one can be requested after 60 seconds. An authenticator app can
+be used instead, and is the way in if no email service is set. With Resend's test sender, email reaches only the owner of
+the Resend account; to reach other addresses, verify a domain in Resend and set `MAIL_FROM`.
 
 ## How a request works
 
@@ -234,8 +319,8 @@ flowchart LR
 | Website | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Hook Form, Zod |
 | Mobile | Expo / React Native, expo-router, secure storage, local notifications |
 | AI | Gemini (chat model set by configuration; `gemini-embedding-2`, 1536 dimensions) |
-| Security | Argon2 passwords, TOTP codes, Fernet-encrypted contact details, HttpOnly SameSite=Strict cookies |
-| Deployment | Docker, Docker Compose, Caddy; or Vercel (website) + Render (API and database) |
+| Security | Argon2 passwords, emailed (Resend) or authenticator codes, Fernet-encrypted contact details, HttpOnly SameSite=Strict cookies |
+| Deployment | Live on Render: one service for website and API, plus PostgreSQL. Also Docker Compose with Caddy, or Vercel + Render |
 
 All 74 endpoints are described in the [API reference](docs/API.md).
 
@@ -302,14 +387,14 @@ Android app (needs Android Studio and JDK 21, with the API running): `cd apps/mo
 
 A fresh install has fictional demo data and no approved documents. Load and approve them with `rag-ingest` and
 `rag-approve` (`python -m app.cli --help`). Demo sign-ins are written to `backend/seed_credentials.local.txt`.
-Hosting guides: [Vercel and Render](docs/DEPLOY_VERCEL_RENDER.md), [own server](docs/DEPLOYMENT.md).
+Hosting guides: [Render and Vercel](docs/DEPLOY_VERCEL_RENDER.md), [own server](docs/DEPLOYMENT.md).
 
-**Tests (2026-12-05):** backend 916 passed (`pytest`), website 219 passed (`npm test`), app 32 passed (`npm test`).
+**Tests (2026-12-05):** backend 927 passed (`pytest`), website 220 passed (`npm test`), app 32 passed (`npm test`).
 
 ## About this prototype
 
-A hackathon prototype with sample organisations, services and requests: it is not yet a live service. Legal summaries and
-translations are drafts, and emergency numbers and map places come from public listings
+A hackathon prototype with sample organisations, services and requests: it is online for demonstration but is not a
+real service. Legal summaries and translations are drafts, and emergency numbers and map places come from public listings
 ([OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL).
 
 ## Licence
