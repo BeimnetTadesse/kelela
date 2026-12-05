@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "./theme-mint.css";
+
+/* KELELA design tokens. One place decides the look of all three layers (Access, Connect,
+   Intelligence). The existing `teal-*` utility classes are remapped to the hospital-blue scale,
+   so every button, link and badge picks up the brand without touching each component.
+   Contrast: blue-800 on white is about 9:1 and white on blue-800 about 9:1 (WCAG AA/AAA). */
+@theme {
+  /* Inter first when installed; otherwise the system font. No web font is downloaded (privacy, speed). */
+  --font-sans: Inter, Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", "Nyala", "Abyssinica SIL", "Noto Naskh Arabic", Arial, sans-serif;
+
+  /* Brand navy scale. 800 = primary #1D4776, 900 = dark navy #17385F, 100 = powder blue #DCEAF5. */
+  --color-teal-50: #f2f7fb;
+  --color-teal-100: #dceaf5;
+  --color-teal-200: #c3d9ec;
+  --color-teal-300: #9bbfdc;
+  --color-teal-400: #6a9bc4;
+  --color-teal-500: #3f77a8;
+  --color-teal-600: #2b5f93;
+  --color-teal-700: #25548a;
+  --color-teal-800: #1d4776;
+  --color-teal-900: #17385f;
+  --color-teal-950: #0f2744;
+
+  /* Neutrals: page background, borders, text. */
+  --color-stone-50: #f3f7fa;
+  --color-slate-50: #f7fafc;
+  --color-slate-100: #eaf1f7;
+  --color-slate-200: #d9e3ec;
+  --color-slate-300: #c9d6e2;
+  --color-slate-400: #8497ac;
+  --color-slate-500: #6b7f95;
+  --color-slate-600: #586b80;
+  --color-slate-700: #44576d;
+  --color-slate-800: #263b57;
+  --color-slate-900: #172b45;
+
+  /* Emergency red: only for Get help now and genuinely critical states. */
+  --color-red-50: #fdecec;
+  --color-red-100: #fbd5d6;
+  --color-red-700: #c81016;
+  --color-red-800: #a50d12;
+  --color-red-900: #7f0a0e;
+
+  /* Soft warning surface (#FFF5E8) and success accent (#26765B). */
+  --color-amber-50: #fff5e8;
+  --color-amber-100: #ffe9cc;
+  --color-amber-200: #f4d6a8;
+  --color-amber-400: #d99a3a;
+  --color-amber-500: #b9741a;
+  --color-amber-950: #4a2d06;
+  --color-green-700: #26765b;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(23 43 69 / 0.05), 0 4px 14px rgb(23 43 69 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(23 43 69 / 0.06), 0 12px 28px rgb(23 43 69 / 0.10);
+}
+
+@layer base {
+  html { line-height: 1.6; font-feature-settings: 'cv11', 'ss01'; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--color-slate-900); background: var(--color-stone-50); }
+  /* Keep a focused control clear of the sticky header and the chat button (WCAG 2.4.11). */
+  html { scroll-padding-block: 19rem 6rem; }
+  @media (min-width: 64rem) { html { scroll-padding-block-start: 9rem; } }
+  /* Windows high contrast drops background colours, which is how a chosen button is shown. */
+  @media (forced-colors: active) { [aria-pressed="true"], [aria-current="page"] { outline: 2px solid Highlight; } }
+  h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.25; }
+  /* Visible keyboard focus everywhere (WCAG 2.4.7 / 2.4.11). */
+  :focus-visible { outline: 3px solid var(--color-teal-800); outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .k-card { background: #fff; border: 1px solid var(--color-slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .k-card-link { transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+  .k-card-link:hover { border-color: var(--color-teal-800); box-shadow: var(--shadow-lift); transform: translateY(-1px); }
+  .k-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate-600); }
+  /* Very quiet texture for navy sections: two soft radial lights, no decorative shapes. */
+  .k-navy { background: radial-gradient(900px 400px at 85% -10%, color-mix(in srgb, var(--color-teal-100) 14%, transparent), transparent 60%), var(--color-teal-800); color: #fff; }
+}
+
+/* Shared staff-area components (Connect and Intelligence): inputs, buttons, status pills. */
+@layer components {
+  .k-input { min-height: 2.75rem; border-radius: 0.625rem; border: 1px solid var(--color-slate-300); background: #fff; padding: 0.5rem 0.75rem; box-shadow: 0 1px 1px rgb(23 43 69 / 0.04); transition: border-color 0.15s, box-shadow 0.15s; }
+  .k-input:hover { border-color: var(--color-slate-400); }
+  .k-input:focus { border-color: var(--color-teal-800); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-teal-800) 15%, transparent); outline: none; }
+  .k-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--color-slate-700); margin-bottom: 0.25rem; }
+  .k-btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 0.625rem; padding: 0 1rem; font-size: 0.925rem; font-weight: 600; transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s; }
+  .k-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+  .k-btn:not(:disabled):active { transform: translateY(1px); }
+  .k-btn-primary { background: var(--color-teal-800); color: #fff; box-shadow: 0 1px 2px rgb(23 43 69 / 0.25), 0 4px 10px color-mix(in srgb, var(--color-teal-800) 18%, transparent); }
+  .k-btn-primary:not(:disabled):hover { background: var(--color-teal-900); }
+  .k-btn-secondary { background: #fff; color: var(--color-teal-800); border: 1px solid var(--color-slate-300); box-shadow: 0 1px 1px rgb(23 43 69 / 0.05); }
+  .k-btn-secondary:not(:disabled):hover { border-color: var(--color-teal-800); background: var(--color-teal-50); }
+  .k-btn-danger { background: #fff; color: #a50d12; border: 1px solid #f0b6b8; }
+  .k-btn-danger:not(:disabled):hover { background: #fdecec; border-color: #c81016; }
+  .k-pill { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .k-pill::before { content: ''; width: 0.4rem; height: 0.4rem; border-radius: 999px; background: currentColor; }
+  .k-pill-ok { background: #e3f3ec; color: #1d5f48; }
+  .k-pill-warn { background: #fff5e8; color: #8a5200; }
+  .k-pill-bad { background: #fdecec; color: #a50d12; }
+  .k-pill-info { background: var(--color-teal-100); color: var(--color-teal-900); }
+  .k-pill-mute { background: var(--color-slate-100); color: var(--color-slate-700); }
+  .k-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.9rem; }
+  .k-table th { text-align: left; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-slate-600); padding: 0.7rem 1rem; background: var(--color-slate-50); border-bottom: 1px solid var(--color-slate-200); }
+  .k-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--color-slate-100); vertical-align: middle; }
+  .k-table tbody tr:hover td { background: var(--color-slate-50); }
+}
