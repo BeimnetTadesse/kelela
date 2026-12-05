@@ -382,6 +382,11 @@ class StaffSession(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Emailed second-step code: a keyed hash only (see modules/staff/email_code.py).
+    email_code_hash: Mapped[str | None] = mapped_column(String(64))
+    email_code_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_code_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_code_sends: Mapped[int] = mapped_column(nullable=False, default=0)
 
 
 class AuditEvent(Base):
@@ -432,6 +437,11 @@ class PlatformSession(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    # Emailed second-step code: a keyed hash only (see modules/staff/email_code.py).
+    email_code_hash: Mapped[str | None] = mapped_column(String(64))
+    email_code_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_code_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_code_sends: Mapped[int] = mapped_column(nullable=False, default=0)
 
 
 class KnowledgeDocument(Base):

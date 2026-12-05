@@ -139,3 +139,38 @@ def transcribe(audio: bytes, mime: str, language: str) -> str:
 
     r = _with_failover(call)
     return (r.text or "").strip()
+
+
+def speak(text: str) -> bytes:
+    """Text to speech (WAV). Used when a device has no voice for the language. Nothing is stored or logged."""
+    import base64
+    import json
+    import urllib.error
+    import urllib.request
+
+    keys = _keys()
+    if not keys:
+        raise GeminiError("not_configured")
+    body = json.dumps({"model": settings.gemini_tts_model,
+                       "input": [{"type": "user_input", "content": [{"type": "text", "text": text}]}],
+                       "response_format": {"type": "audio"},
+                       "generation_config": {"speech_config": [{"voice": settings.gemini_tts_voice}]}}).encode()
+    last = GeminiError("unavailable")
+    for key in keys:  # a second key is tried when the first is out of quota
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions", data=body,
+                                     headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                reply = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise GeminiError("unavailable") from e
+            last = GeminiError("rate_limited")
+            continue
+        except (OSError, ValueError) as e:
+            raise GeminiError("unavailable") from e
+        audio = [c for s in reply.get("steps", []) for c in (s.get("content") or []) if c.get("type") == "audio"]
+        if not audio:
+            raise GeminiError("bad_response")
+        return base64.b64decode(audio[-1]["data"])
+    raise last

@@ -6,7 +6,7 @@ import StaffShell from '../../components/StaffShell'
 
 const TABS = [['home', 'Overview', 'overview'], ['organisations', 'Organisations', 'organisation'], ['services', 'Services', 'services'], ['numbers', 'Emergency numbers', 'numbers'], ['knowledge', 'Knowledge review', 'knowledge'], ['audit', 'Audit', 'audit']]
 
-// KELELA Intelligence: platform administration with a left sidebar.
+// KELELA Admin: platform administration with a left sidebar.
 export default function PlatformLayout() {
   const navigate = useNavigate()
   const qc = useQueryClient()
@@ -15,7 +15,7 @@ export default function PlatformLayout() {
   const signOut = async () => { try { await logout() } finally { qc.clear(); navigate('/platform/login', { replace: true }) } }
   return (
     <StaffShell
-      product="Intelligence"
+      product="Admin"
       home="/platform/home"
       items={who.data ? TABS.map(([to, label, icon]) => ({ to: `/platform/${to}`, label, icon })) : []}
       person={who.data?.name}

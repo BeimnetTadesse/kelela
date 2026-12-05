@@ -24,6 +24,7 @@ from app.core.cookies import STAFF_COOKIE
 from app.db.models import AuditEvent, StaffSession, StaffUser
 from app.db.session import get_db
 from app.modules.referrals import crypto
+from app.modules.staff import email_code
 
 ph = PasswordHasher()
 _DUMMY = ph.hash("not-a-real-password")  # burns the same time for unknown emails
@@ -105,6 +106,10 @@ def verify_code(db: Session, user: StaffUser, sess: StaffSession, code: str) -> 
     if not (code.isdigit() and len(code) == 6):
         audit(db, "mfa_failed", staff=user, outcome="failed")
         return False
+    if email_code.matches(sess, code):
+        sess.mfa_verified = True
+        audit(db, "mfa_ok_email", staff=user)
+        return True
     totp = pyotp.TOTP(secret_for(user))
     now = time.time()
     for offset in (0, -1, 1):

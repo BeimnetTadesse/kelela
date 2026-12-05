@@ -4,7 +4,7 @@ import { Outlet, useNavigate } from 'react-router-dom'
 import { staffLogout, staffMe } from '../../api/staff'
 import StaffShell from '../../components/StaffShell'
 
-// KELELA Connect: separate area for staff, with a left sidebar. No survivor navigation, no quick-exit.
+// KELELA Providers: separate area for staff, with a left sidebar. No survivor navigation, no quick-exit.
 // Requires a fully verified (password + authenticator code) session; anything else goes to sign-in.
 export default function ProviderLayout() {
   const navigate = useNavigate()
@@ -16,7 +16,7 @@ export default function ProviderLayout() {
   }
   return (
     <StaffShell
-      product="Connect"
+      product="Providers"
       home="/provider/dashboard"
       items={[
         { to: '/provider/dashboard', label: 'Overview', icon: 'overview' },

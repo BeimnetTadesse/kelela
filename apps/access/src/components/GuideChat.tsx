@@ -53,7 +53,7 @@ function Reply({ turn, ct, onRate, onLeave }: { turn: Turn; ct: ChatText; onRate
       {r.outcome !== 'emergency' && (
         <div className="space-y-2 rounded-2xl rounded-ss-sm bg-white p-3 shadow-sm">
           <RichText text={r.message} lang={r.language} />
-          {r.outcome === 'answered' && <ListenButton t={ct} text={r.message} lang={r.language === 'am' ? 'am' : 'en'} />}
+          {(r.outcome === 'answered' || r.language === 'am') && <ListenButton t={ct} text={r.message} lang={r.language === 'am' ? 'am' : 'en'} />}
         </div>
       )}
       {(r.notices ?? []).map((n) => <p key={n} className="rounded-xl border border-amber-200 bg-amber-50 p-2 text-xs text-amber-950" role="note">{n}</p>)}

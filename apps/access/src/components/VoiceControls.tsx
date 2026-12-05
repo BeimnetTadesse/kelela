@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { transcribe, type ChatLanguage } from '../api/guide'
+import { speech, transcribe, type ChatLanguage } from '../api/guide'
 import type { ChatText } from '../content/chat'
-import { pickVoice } from '../lib/voice'
+import { forReading, holdAudio, pickVoice, readingGeneration, stopReading } from '../lib/voice'
 
 /** Optional microphone. Explicit start and stop; the words come back for the person to check and edit. */
 export function MicButton({ t, language, onText, active = true }: { t: ChatText; language: ChatLanguage; onText: (s: string) => void; active?: boolean }) {
@@ -69,7 +69,8 @@ export function MicButton({ t, language, onText, active = true }: { t: ChatText;
   )
 }
 
-/** Optional read-aloud with the browser's own voices, a woman's voice where the device has one. Offered only when a voice for that language exists. Never plays by itself. */
+/** Optional read-aloud. English uses the device's own voice (a woman's if possible); Amharic uses audio made by
+ * the server. Never plays by itself. */
 export function ListenButton({ t, text, lang }: { t: ChatText; text: string; lang: 'en' | 'am' }) {
   const [playing, setPlaying] = useState(false)
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
@@ -81,6 +82,8 @@ export function ListenButton({ t, text, lang }: { t: ChatText; text: string; lan
     return () => synth?.removeEventListener?.('voiceschanged', load)
   }, [synth])
   const voice = pickVoice(voices, lang)
+  // Amharic always uses the server's audio: device voices for it are rare, and some that are listed stay silent.
+  if (lang === 'am') return <ServerListenButton t={t} text={text} />
   if (!synth || !voice) return <p className="text-xs text-slate-500">{t.noVoice}</p>
   const toggle = () => {
     if (playing) { synth.cancel(); setPlaying(false); return }
@@ -90,4 +93,65 @@ export function ListenButton({ t, text, lang }: { t: ChatText; text: string; lan
     synth.cancel(); synth.speak(u); setPlaying(true)
   }
   return <button type="button" onClick={toggle} className="min-h-11 text-sm text-teal-800 underline">{playing ? t.stopListening : t.listen}</button>
+}
+
+// A few milliseconds of silence, played during the press itself.
+const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA=='
+
+function ServerListenButton({ t, text }: { t: ChatText; text: string }) {
+  const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'playing' | 'failed'>('idle')
+  const audio = useRef<HTMLAudioElement | null>(null)
+  const url = useRef<string | null>(null)
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      audio.current?.pause()
+      if (url.current) URL.revokeObjectURL(url.current)
+    }
+  }, [])
+
+  const play = async () => {
+    const player = audio.current!
+    holdAudio(player)
+    try {
+      await player.play()
+      setState('playing')
+    } catch {
+      setState('ready') // some browsers only play on a fresh press
+    }
+  }
+  const press = async () => {
+    if (state === 'playing') { stopReading(); setState('idle'); return }
+    stopReading()
+    if (audio.current) { audio.current.currentTime = 0; await play(); return }
+    setState('loading')
+    const mine = readingGeneration()
+    // Browsers (Safari above all) refuse sound that starts seconds after a press. Starting this player now, inside
+    // the press, lets the same player speak when the audio arrives.
+    const player = new Audio(SILENCE)
+    void player.play()?.catch(() => undefined)
+    try {
+      const blob = await speech(forReading(text))
+      if (!mounted.current || mine !== readingGeneration()) { if (mounted.current) setState('idle'); return }
+      url.current = URL.createObjectURL(blob)
+      player.pause()
+      player.src = url.current
+      player.onended = () => setState('idle')
+      player.onpause = () => setState((s) => (s === 'playing' ? 'idle' : s))
+      audio.current = player
+      await play()
+    } catch {
+      if (mounted.current) setState('failed')
+    }
+  }
+  const label = { idle: t.listen, loading: t.preparing, ready: t.playReady, playing: t.stopListening, failed: t.listen }[state]
+  return (
+    <div className="space-y-1">
+      <button type="button" onClick={press} disabled={state === 'loading'} className="min-h-11 text-sm text-teal-800 underline disabled:opacity-60">{label}</button>
+      {state === 'failed' && <p role="alert" className="text-xs text-red-800">{t.readFailed}</p>}
+      <p className="text-xs text-slate-500">{t.readNote}</p>
+    </div>
+  )
 }

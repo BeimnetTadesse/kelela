@@ -15,3 +15,26 @@ export function pickVoice<V extends { name: string; lang: string }>(voices: V[],
   }
   return same.find((v) => !MAN.test(v.name)) ?? same[0]
 }
+
+// Audio made by the server, kept here so that closing the chat can silence it.
+let playing: HTMLAudioElement | null = null
+let generation = 0
+
+/** Stop anything being read aloud, including audio still on its way. */
+export function stopReading(): void {
+  generation += 1
+  playing?.pause()
+  playing = null
+  window.speechSynthesis?.cancel()
+}
+export const readingGeneration = () => generation
+export function holdAudio(audio: HTMLAudioElement): void { playing = audio }
+
+/** The server reads at most 3000 characters: cut a longer answer at the end of a sentence. */
+export function forReading(text: string, limit = 3000): string {
+  const plain = text.replace(/\*\*|^\s*[-•*]\s+/gm, '').trim()
+  if (plain.length <= limit) return plain
+  const head = plain.slice(0, limit)
+  const end = Math.max(...['።', '. ', '? ', '! ', '\n'].map((mark) => head.lastIndexOf(mark)))
+  return end > limit / 2 ? head.slice(0, end + 1) : head
+}

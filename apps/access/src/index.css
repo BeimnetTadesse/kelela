@@ -81,7 +81,7 @@
   .k-navy { background: radial-gradient(900px 400px at 85% -10%, color-mix(in srgb, var(--color-teal-100) 14%, transparent), transparent 60%), var(--color-teal-800); color: #fff; }
 }
 
-/* Shared staff-area components (Connect and Intelligence): inputs, buttons, status pills. */
+/* Shared staff-area components (Providers and Admin): inputs, buttons, status pills. */
 @layer components {
   .k-input { min-height: 2.75rem; border-radius: 0.625rem; border: 1px solid var(--color-slate-300); background: #fff; padding: 0.5rem 0.75rem; box-shadow: 0 1px 1px rgb(23 43 69 / 0.04); transition: border-color 0.15s, box-shadow 0.15s; }
   .k-input:hover { border-color: var(--color-slate-400); }

@@ -59,3 +59,10 @@ export async function transcribe(audio: Blob, language: ChatLanguage): Promise<s
   if (!r.ok) throw new ApiError(r.status)
   return (await r.json()).transcript as string
 }
+
+// Read-aloud for devices with no Amharic voice. Only the answer text is sent; nothing is kept.
+export async function speech(text: string): Promise<Blob> {
+  const r = await fetch('/api/v1/assistant/speech', { method: 'POST', headers: HEADERS, body: JSON.stringify({ text }) })
+  if (!r.ok) throw new ApiError(r.status)
+  return r.blob()
+}

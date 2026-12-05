@@ -84,7 +84,7 @@ describe('Get the App', () => {
 describe('About us explains the whole system without overclaiming', () => {
   it('names the three parts, says what is only planned, and what quick exit cannot do', () => {
     renderAt('/about')
-    for (const name of ['KELELA Access', 'KELELA Connect', 'KELELA Intelligence']) expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    for (const name of ['KELELA Access', 'KELELA Providers', 'KELELA Admin']) expect(screen.getByRole('heading', { name })).toBeInTheDocument()
     expect(screen.getByText(/no real provider is connected yet/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /quick reports \(planned\)/i })).toBeInTheDocument()
     expect(screen.getByText(/cannot erase your browser history, screenshots/i)).toBeInTheDocument()

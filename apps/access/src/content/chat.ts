@@ -6,6 +6,7 @@ export type ChatText = {
   helpful: string; notHelpful: string; wrongLanguage: string; wrongAnswer: string; thanks: string
   mic: string; micStop: string; micWorking: string; micReview: string; micUnavailable: string; micFailed: string
   listen: string; stopListening: string; noVoice: string
+  preparing: string; playReady: string; readFailed: string; readNote: string
   suggestedHeading: string; suggested: string[]
   unavailable: string; thinking: string
   scopeHeading: string; scopeBody: string
@@ -20,6 +21,7 @@ export const chatEn: ChatText = {
   micUnavailable: 'Voice input is not available on this device or browser. You can type instead.',
   micFailed: 'Voice input did not work. Please type your question.',
   listen: 'Read this answer aloud', stopListening: 'Stop reading', noVoice: 'Reading aloud is not available in this language on this device.',
+  preparing: 'Preparing the audio…', playReady: 'Press to play', readFailed: 'Reading aloud did not work. Please try again.', readNote: 'The answer text is sent to Google to make the audio.',
   suggestedHeading: 'Questions you can ask (no personal details needed)',
   suggested: ['What can a health worker do for a survivor of sexual violence?', 'What is online abuse and what can a person do about it?', 'What does a counsellor do in a one stop centre?'],
   unavailable: 'The assistant cannot answer right now. Please try again in a moment.', thinking: 'Looking at the sources…',
@@ -36,6 +38,7 @@ export const chatAm: ChatText = {
   micUnavailable: 'የድምጽ ግብዓት በዚህ መሣሪያ ወይም ማሰሻ ላይ አይሰራም። መጻፍ ይችላሉ።',
   micFailed: 'የድምጽ ግብዓት አልሰራም። እባክዎ ጥያቄዎን ይጻፉ።',
   listen: 'መልሱን ጮክ ብሎ አንብብ', stopListening: 'ማንበብ አቁም', noVoice: 'በዚህ ቋንቋ ጮክ ብሎ ማንበብ በዚህ መሣሪያ ላይ አይገኝም።',
+  preparing: 'ድምጹን በማዘጋጀት ላይ…', playReady: 'ለማጫወት ይጫኑ', readFailed: 'ጮክ ብሎ ማንበብ አልሰራም። እባክዎ እንደገና ይሞክሩ።', readNote: 'ድምጹን ለመሥራት የመልሱ ጽሑፍ ወደ Google ይላካል።',
   suggestedHeading: 'መጠየቅ የሚችሏቸው ጥያቄዎች (የግል መረጃ አያስፈልግም)',
   suggested: ['ወሲባዊ ጥቃት ለደረሰበት ሰው የጤና ባለሙያ ምን ማድረግ ይችላል?', 'በመስመር ላይ የሚደርስ ጥቃት ምንድን ነው፤ ሰውስ ምን ማድረግ ይችላል?', 'በአንድ ማዕከል ውስጥ አማካሪ ምን ይሠራል?'],
   unavailable: 'ረዳቱ አሁን መልስ መስጠት አልቻለም። እባክዎ ትንሽ ቆይተው ይሞክሩ።', thinking: 'ምንጮቹን በመመልከት ላይ…',

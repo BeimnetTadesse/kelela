@@ -5,6 +5,7 @@ import { useChat } from '../context/Chat'
 import { useGuideText, useT } from '../i18n/LanguageContext'
 import { quickExit } from '../lib/quickExit'
 import GuideChat from './GuideChat'
+import { stopReading } from '../lib/voice'
 
 const BUBBLE = 'M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5'
 function Icon({ path }: { path: string }) {
@@ -30,7 +31,7 @@ export default function ChatWidget() {
   }, [open, compact])
 
   useEffect(() => {
-    if (!open) window.speechSynthesis?.cancel() // nothing keeps reading aloud after closing
+    if (!open) stopReading() // nothing keeps reading aloud after closing
   }, [open])
 
   const close = () => {

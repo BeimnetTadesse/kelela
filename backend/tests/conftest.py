@@ -12,6 +12,10 @@ from cryptography.fernet import Fernet  # noqa: E402
 
 os.environ["PAYLOAD_KEY"] = Fernet.generate_key().decode()
 os.environ["ENABLE_PROVIDER_SIMULATOR"] = "true"
+# Tests must never send real email, whatever keys are in backend/.env.
+for _name in ("RESEND_API_KEY", "KELELA_RESEND", "BREVO_API_KEY", "SMTP_HOST", "MAIL_FROM"):
+    os.environ[_name] = ""
+os.environ["MAIL_DEV_OUTBOX"] = "false"
 
 
 def _ensure_test_db() -> None:

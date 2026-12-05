@@ -15,6 +15,7 @@ from app.modules.knowledge import ratelimit
 from app.modules.knowledge.governance import evaluate, required_roles
 from app.modules.platform import auth
 from app.modules.services.service import hidden_reason
+from app.modules.staff import email_code
 from app.modules.staff.auth import _hash_token
 
 router = APIRouter(prefix="/api/v1/platform", tags=["platform"])
@@ -52,10 +53,13 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
     if not ratelimit.allow("platform:" + addr, limit=10):
         raise HTTPException(status_code=429, detail={"code": "rate_limited", "message": "Please wait and try again."})
     try:
-        u = auth.password_step(db, body.email, body.password, response)
+        u, sess = auth.password_step(db, body.email, body.password, response)
     except auth.LoginFailed:
         db.commit()
         raise HTTPException(status_code=401, detail={"code": "login_failed", "message": "Email or password not accepted."})
+    sent = email_code.issue(sess, u.email)
+    if sent in ("sent", "failed"):
+        auth.audit(db, "mfa_email_" + sent, u)
     db.commit()
     return {"mfa_required": True, "enrolled": u.totp_enrolled}
 
@@ -63,8 +67,9 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
 @router.get("/mfa")
 def mfa_state(found=Depends(auth.password_session)):
     u, s = found
-    out = {"enrolled": u.totp_enrolled, "verified": s.mfa_verified}
-    if not u.totp_enrolled:
+    email = email_code.state(s, u.email)
+    out = {"enrolled": u.totp_enrolled, "verified": s.mfa_verified, "email": email}
+    if not u.totp_enrolled and email is None:  # see the provider route: never enrol on a password alone
         out["secret"] = auth.secret_for(u)
         out["otpauth_uri"] = auth.provisioning_uri(u)
     return out
@@ -78,6 +83,16 @@ def mfa_verify(body: CodeIn, found=Depends(auth.password_session), db: Session =
     if not ok:
         raise HTTPException(status_code=401, detail={"code": "mfa_failed", "message": "Code not accepted."})
     return {"verified": True}
+
+
+@router.post("/mfa/email", dependencies=[Depends(require_client_header)])
+def mfa_email(found=Depends(auth.password_session), db: Session = Depends(get_platform_db)):
+    u, s = found
+    result = "wait" if s.mfa_verified else email_code.issue(s, u.email)
+    if result in ("sent", "failed"):
+        auth.audit(db, "mfa_email_" + result, u)
+    db.commit()
+    return {"result": result}
 
 
 @router.post("/logout", status_code=204, dependencies=[Depends(require_client_header)])

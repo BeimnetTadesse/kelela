@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -42,6 +42,22 @@ def feedback(body: FeedbackRequest, request: Request, db: Session = Depends(get_
     _limit(request, "fb", 30)
     db.add(RetrievalFeedback(language=body.language, kind=body.kind, chunk_ids=[c[:40] for c in body.chunk_ids] or None))
     db.commit()
+
+
+class SpeechRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=3000)
+
+
+@router.post("/speech")
+def speech(body: SpeechRequest, request: Request):
+    """Read an answer aloud for devices without an Amharic voice. POST, so the text is never in a URL;
+    the text and the audio are not stored."""
+    _limit(request, "tts", 6)
+    try:
+        audio = gemini.speak(body.text)
+    except gemini.GeminiError as e:
+        raise HTTPException(status_code=503, detail={"code": e.code, "message": "Reading aloud is not available right now."}) from e
+    return Response(content=audio, media_type="audio/wav", headers={"Cache-Control": "no-store"})
 
 
 MAX_AUDIO = 4 * 1024 * 1024
