@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Lumi",
+    "slug": "lumi",
+    "scheme": "lumi",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.lumi"
+    },
+    "android": {
+      "package": "com.example.lumi",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#7EC8F0",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Used only when you press Take a photo, to save the picture in your locked record."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Used only while you are recording: a spoken question, or audio you save in your locked record.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Used only when you tap Find near me, to list the closest places. It stays on this phone.",
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      "expo-mail-composer"
+    ]
+  }
+}
