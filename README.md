@@ -151,9 +151,6 @@ and has her message ready.
 | One evidence file | A picture message, one file at a time |
 | All chosen files | One email with the files attached |
 
-**She presses send herself. Lumi sends nothing automatically**, so if she cannot reach her phone, nobody is told.
-Automatic sending is shown in the app as "Not available yet". Sent copies are no longer encrypted and stay with the
-person who receives them. The reminder may be late, or missing if the phone is off.
 
 ### Encrypted evidence record
 
@@ -320,7 +317,7 @@ flowchart LR
 | Mobile | Expo / React Native, expo-router, secure storage, local notifications |
 | AI | Gemini (chat model set by configuration; `gemini-embedding-2`, 1536 dimensions) |
 | Security | Argon2 passwords, emailed (Resend) or authenticator codes, Fernet-encrypted contact details, HttpOnly SameSite=Strict cookies |
-| Deployment | Live on Render: one service for website and API, plus PostgreSQL. Also Docker Compose with Caddy, or Vercel + Render |
+| Deployment | Live on Render: one service for website and API, plus PostgreSQL. Also Docker Compose with Caddy, Render |
 
 All 74 endpoints are described in the [API reference](docs/API.md).
 
