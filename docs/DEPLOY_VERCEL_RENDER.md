@@ -102,6 +102,21 @@ Without the key, staff sign in with the authenticator app only.
 Use a Gemini key whose project has billing enabled before real people type anything
 ([terms](https://ai.google.dev/gemini-api/terms)).
 
+### Option: website and API on one Render address
+
+Instead of Vercel, the same Render service can serve the website. In the service's **Settings**, set the Dockerfile path
+to `deploy/render.Dockerfile` (root directory and build context stay the repository root) and redeploy. Step 5 is then
+not needed.
+
+| Page | Address |
+|---|---|
+| Survivor website | `/` |
+| Provider sign-in | `/provider/login` |
+| Admin sign-in | `/platform/login` |
+| API documentation | `/api/docs` |
+
+This image makes the API documentation public; set `API_DOCS=false` to turn it off.
+
 ## 4. Create the tables and starting data (from your Mac)
 
 A free Render service has no shell, so run these from your Mac with the image built in step 0.

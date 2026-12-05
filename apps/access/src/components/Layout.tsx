@@ -70,6 +70,13 @@ export default function Layout() {
             <Logo product="Access" tone="light" />
             <p className="mt-3 text-sm text-teal-200">{t.quickExitHint}.</p>
             <Link to="/accessibility" className="inline-flex min-h-11 items-center text-sm text-white underline">{A11Y[lang].help}</Link>
+            <nav aria-label="KELELA workspaces" lang="en" dir="ltr" className="flex flex-wrap gap-x-4">
+              <Link to="/provider/login" className="inline-flex min-h-11 items-center text-sm text-white underline">KELELA Providers</Link>
+              <Link to="/platform/login" className="inline-flex min-h-11 items-center text-sm text-white underline">KELELA Admin</Link>
+              {import.meta.env?.VITE_API_DOCS === 'true' && (
+                <a href="/api/docs" className="inline-flex min-h-11 items-center text-sm text-white underline">API documentation</a>
+              )}
+            </nav>
           </div>
           <div className="max-w-2xl space-y-2 text-sm leading-relaxed text-teal-100">
             <p>{t.home.limitsBody}</p>

@@ -4,9 +4,12 @@
 - no-referrer: never leak the page we came from.
 - Permissions-Policy: geolocation etc. disabled (KELELA never asks for location).
 - Strict CSP for the JSON API. Swagger UI (/api/docs) needs scripts, so it is skipped.
+- When this service also serves the website, its pages get the same headers as the Caddy proxy sends: they need the
+  microphone (voice questions) and location (nearby help), so the API-only restrictions are not applied to them.
 """
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
+from starlette.types import ASGIApp
 
 DOC_PATHS = ("/api/docs", "/api/openapi.json")
 
@@ -22,9 +25,17 @@ API_CSP = "default-src 'none'; frame-ancestors 'none'"
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    def __init__(self, app: ASGIApp, website: bool = False) -> None:
+        super().__init__(app)
+        self.website = website
+
     async def dispatch(self, request: Request, call_next):
         response = await call_next(request)
+        path = request.url.path
+        page = self.website and not (path == "/api" or path.startswith("/api/"))
         for k, v in HEADERS.items():
+            if page and k == "Permissions-Policy":
+                continue
             if k in ("Cache-Control", "Pragma"):
                 continue
             response.headers[k] = v
@@ -33,6 +44,8 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         if "cache-control" not in response.headers:
             response.headers["Cache-Control"] = "no-store"
             response.headers["Pragma"] = "no-cache"
-        if not request.url.path.startswith(DOC_PATHS):
+        if page:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        elif not path.startswith(DOC_PATHS):
             response.headers["Content-Security-Policy"] = API_CSP
         return response
